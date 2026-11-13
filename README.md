@@ -95,23 +95,89 @@ definitive company service-quality rankings.
 
 ## Installation and Execution
 
-Implementation in progress.
+### Prerequisites
 
-The completed README will include:
+- Windows 11
+- Docker Desktop with WSL 2
+- Docker Compose
+- Git
+- Python
+- MongoDB Compass (optional)
 
-- Prerequisites
-- Environment configuration
-- Docker Compose setup
-- Historical ingestion
-- Incremental ingestion
-- Spark processing
-- MongoDB loading
-- Dashboard execution
-- Testing and recovery procedures
+### Local Infrastructure Setup
+
+#### Configuration
+
+Create a local environment file:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Replace placeholder passwords with strong local credentials.
+
+Do not commit `.env` to GitHub.
+
+#### Start Infrastructure
+
+```powershell
+docker compose config --quiet
+docker compose pull
+docker compose up -d
+docker compose ps
+```
+
+#### Service Access
+
+MongoDB:
+
+- Host: localhost
+- Port: 27017
+- Authentication database: admin
+
+MinIO:
+
+- API: http://localhost:9000
+- Console: http://localhost:9001
+
+#### View Logs
+
+```powershell
+docker compose logs --tail=50 mongodb
+docker compose logs --tail=50 minio
+```
+
+#### Stop Infrastructure
+
+```powershell
+docker compose down
+```
+
+Named volumes preserve persistent data.
+
+Do not use `docker compose down -v` unless
+intentionally resetting all local service data.
+
+#### Project Data Bucket
+
+MinIO bucket: `banking-complaints`
+
+Raw historical and incremental files will be
+stored in dated object-storage partitions.
+
+### Upcoming Implementation
+
+- Historical CFPB ingestion
+- Incremental API ingestion
+- Spark processing and data quality
+- MongoDB loading and analytics
+- Streamlit dashboard
+- Automated testing and recovery procedures
 
 ## Project Status
 
-Phase 1: Environment and project initialization.
+- Phase 1: Environment and project initialization: Completed.
+- Phase 2: Docker infrastructure and historical ingestion: In progress.
 
 ## Academic Context
 
