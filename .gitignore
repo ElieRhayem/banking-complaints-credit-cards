@@ -1,0 +1,37 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Data and local outputs
+/data/*
+!/data/samples/
+/data/samples/*
+!/data/samples/.gitkeep
+/logs/
+*.parquet
+*.csv
+*.zip
+
+# Spark and temporary files
+.sparkStaging/
+metastore_db/
+derby.log
+tmp/
+temp/
+
+# Editors and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
