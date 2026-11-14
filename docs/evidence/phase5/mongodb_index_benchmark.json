@@ -1,0 +1,19 @@
+{
+  "filter": {
+    "year_month": "2025-01"
+  },
+  "indexed": {
+    "query": "Indexed query",
+    "execution_time_ms": 0,
+    "documents_examined": 100,
+    "keys_examined": 100,
+    "returned": 100
+  },
+  "collection_scan": {
+    "query": "Forced collection scan",
+    "execution_time_ms": 2,
+    "documents_examined": 4003,
+    "keys_examined": 0,
+    "returned": 100
+  }
+}

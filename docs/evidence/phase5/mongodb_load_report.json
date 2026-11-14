@@ -1,0 +1,23 @@
+{
+  "source_run_id": "ede9a58571874947b68f1f81859d2a70",
+  "database": "credit_cards_complaints",
+  "expected_complaints": 541933,
+  "historical_documents": 541933,
+  "complaint_load": {
+    "processed": 541933,
+    "upserted": 541933,
+    "matched": 0,
+    "modified": 0,
+    "elapsed_seconds": 81.7
+  },
+  "aggregate_collections": {
+    "monthly_trends": 179,
+    "issue_statistics": 101,
+    "company_statistics": 1301,
+    "state_statistics": 64,
+    "channel_statistics": 6,
+    "response_statistics": 14
+  },
+  "completed_at_utc": "2026-11-14T09:54:16.946693+00:00",
+  "validation_passed": true
+}
