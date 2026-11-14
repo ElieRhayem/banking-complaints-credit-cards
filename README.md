@@ -165,15 +165,18 @@ MinIO bucket: `banking-complaints`
 Raw historical and incremental files will be
 stored in dated object-storage partitions.
 
-### Upcoming Implementation
+### Remaining Implementation
 
-- Load curated credit card complaints and analytical aggregates into MongoDB.
-- Create MongoDB indexes and implement analytical queries.
-- Implement scheduled incremental CFPB API ingestion.
-- Integrate incremental records into the processing pipeline.
+The historical and incremental data pipelines have been implemented and validated.
+
+Remaining development activities include:
+
+- Complete an end-to-end incremental test for a new ingestion date.
+- Add operational recovery safeguards and improve handling of interrupted runs.
+- Implement recurring ingestion scheduling and a lookback strategy for late-published complaints.
 - Build the interactive Streamlit dashboard.
-- Complete automated testing, documentation, and recovery procedures.
-- Prepare the final project report and demonstration.
+- Expand automated integration and data-quality tests.
+- Complete technical documentation, the final project report, and the demonstration.
 
 ## Project Status
 
@@ -183,9 +186,18 @@ stored in dated object-storage partitions.
 - Phase 4A: Apache Spark setup and historical data inspection — Completed.
 - Phase 4B: Credit card filtering, cleaning, deduplication, and data quality — Completed.
 - Phase 5: MongoDB loading and analytical queries — Completed.
-- Phase 6: Incremental CFPB API ingestion — Upcoming.
+- Phase 6A: Incremental CFPB CSV extraction — Completed.
+- Phase 6B: Incremental raw-data upload to MinIO — Completed.
+- Phase 6C: Incremental Spark processing — Completed.
+- Phase 6D: Idempotent MongoDB incremental merging — Completed.
+- Phase 6E: Analytical aggregate refresh and reconciliation — Completed.
+- Phase 6F: Single-command incremental pipeline orchestration — Completed.
 - Phase 7: Streamlit dashboard — Upcoming.
 - Phase 8: Testing, documentation, and final demonstration — Upcoming.
+
+Current validated database size: 541,950 unique credit card complaints.
+
+Phase 6F validation: Successful end-to-end integration test and idempotent rerun.
 
 ## Academic Context
 
@@ -777,8 +789,366 @@ python analytics/index_benchmark.py
 Complaint counts are not normalized by company
 customer base or transaction volume.
 
-MongoDB aggregate collections represent the
-historical snapshot loaded in this phase.
+MongoDB aggregate collections are initially generated from the historical dataset and subsequently refreshed using the complete complaint collection after incremental updates. Phase 6 implements idempotent incremental merging and validated aggregate refresh procedures.
 
-Incremental updates and aggregate refresh
-procedures will be implemented in Phase 6.
+## Incremental CFPB Data Pipeline — Phase 6
+
+### Overview
+
+The incremental pipeline extends the historical CFPB ingestion and processing system by collecting additional credit card complaints, preserving raw data in MinIO, processing records with Apache Spark, and merging validated complaints into MongoDB.
+
+The pipeline uses Complaint ID as the unique business identifier to prevent duplicate insertion.
+
+Phase 6 is implemented through six components: incremental extraction, raw storage, Spark processing, MongoDB merging, aggregate refresh, and orchestration.
+
+### Incremental Data Source
+
+The incremental ingestion process uses the CFPB Consumer Complaint Database search API with CSV output.
+
+Endpoint:
+
+`https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/`
+
+The extraction supports the following CFPB product categories:
+
+- `Credit card`
+- `Credit card or prepaid card`
+
+The second category is filtered using the approved sub-product rules in `config/credit_card_rules.json` to exclude prepaid-only complaints.
+
+The API's CSV response was observed to ignore the tested `size` and `frm` pagination parameters. Therefore, the implemented extraction uses individual date and product requests rather than relying on offset pagination.
+
+This approach does not guarantee capture of complaints published after their original received date. A scheduled lookback strategy remains a planned improvement.
+
+### Phase 6A — Incremental Extraction
+
+Implementation:
+
+`ingestion/incremental_ingestion.py`
+
+The extraction script:
+
+1. Accepts a target received date and product category.
+2. Retrieves CFPB complaints in CSV format.
+3. Validates the returned columns and requested date.
+4. Calculates the record count and SHA-256 checksum.
+5. Saves the original CSV and JSON manifest.
+6. Assigns a unique run ID for traceability.
+
+Example commands:
+
+```powershell
+python ingestion/incremental_ingestion.py --date 2026-11-13 --product "Credit card"
+
+python ingestion/incremental_ingestion.py --date 2026-11-13 --product "Credit card or prepaid card"
+```
+
+Validated extraction results for November 13, 2026:
+
+| Product category            | Records |
+| --------------------------- | ------: |
+| Credit card                 |      17 |
+| Credit card or prepaid card |       0 |
+| **Total**                   |  **17** |
+
+The zero-record extraction is preserved as a validated header-only CSV and manifest.
+
+Successful extraction marker:
+
+`INCREMENTAL_EXTRACTION_SUCCESS`
+
+### Phase 6B — MinIO Incremental Storage
+
+Implementation:
+
+`ingestion/upload_incremental.py`
+
+The uploader preserves incremental CSV files and manifests in the `banking-complaints` MinIO bucket.
+
+Storage convention:
+
+```text
+banking-complaints/
+└── raw/
+    └── cfpb/
+        └── incremental/
+            └── ingest_date=YYYY-MM-DD/
+                └── product=<product-slug>/
+                    └── run_id=<unique-run-id>/
+                        ├── complaints.csv
+                        └── manifest.json
+```
+
+The uploader verifies object sizes and records the MinIO object paths in the manifest.
+
+Execution:
+
+```powershell
+python ingestion/upload_incremental.py --date 2026-11-13
+```
+
+Validated results:
+
+- Two extraction runs uploaded.
+- Seventeen source complaints represented.
+- CSV and manifest uploads verified.
+
+Success marker:
+
+`MINIO_INCREMENTAL_UPLOAD_SUCCESS`
+
+### Phase 6C — Incremental Spark Processing
+
+Implementation:
+
+`processing/process_incremental.py`
+
+Apache Spark reads the validated incremental CSV files and applies the existing credit card classification, cleaning, validation, and deduplication rules.
+
+The processor:
+
+1. Validates the source manifests and CSV checksums.
+2. Requires one validated extraction for each supported product category.
+3. Filters records according to the credit card domain rules.
+4. Normalizes fields and complaint dates.
+5. Validates complaint identifiers.
+6. Deduplicates records within the incremental batch.
+7. Derives analytical fields.
+8. Produces curated, rejected, duplicate, and suspicious-record Parquet outputs.
+9. Generates a JSON quality report.
+
+The target date is supplied through the `INCREMENTAL_DATE` environment variable.
+
+Example execution:
+
+```powershell
+docker compose --profile processing exec -T -e INCREMENTAL_DATE=2026-11-13 spark /opt/spark/bin/spark-submit /workspace/processing/process_incremental.py
+```
+
+Validated processing results:
+
+| Metric                | Value |
+| --------------------- | ----: |
+| Source records        |    17 |
+| Domain candidates     |    17 |
+| Curated complaints    |    17 |
+| Rejected complaints   |     0 |
+| Duplicate complaints  |     0 |
+| Suspicious complaints |     0 |
+| Reconciliation passed |   Yes |
+
+Success marker:
+
+`INCREMENTAL_PROCESSING_SUCCESS`
+
+### Phase 6D — Idempotent MongoDB Merge
+
+Implementation:
+
+`database/merge_incremental.py`
+
+The incremental merge uses Complaint ID as the MongoDB document identifier.
+
+The merge supports:
+
+- Identification of new complaints.
+- Detection of changed existing complaints.
+- Preservation of unchanged complaints.
+- Insert and update operations without duplicate document creation.
+- Dry-run preview before applying database changes.
+- UTC-normalized datetime comparisons.
+- JSON execution reports and complaint-count validation.
+
+Preview:
+
+```powershell
+python database/merge_incremental.py --date 2026-11-13
+```
+
+Apply:
+
+```powershell
+python database/merge_incremental.py --date 2026-11-13 --apply
+```
+
+The first successful incremental merge inserted 17 new complaints.
+
+Historical curated complaints: **541,933**
+
+Incremental complaints inserted: **17**
+
+Total MongoDB complaints: **541,950**
+
+A subsequent idempotency test produced:
+
+| Metric                |  Result |
+| --------------------- | ------: |
+| New complaints        |       0 |
+| Changed complaints    |       0 |
+| Unchanged complaints  |      17 |
+| Inserted documents    |       0 |
+| Modified documents    |       0 |
+| Final complaint count | 541,950 |
+
+This confirms that rerunning the same validated batch does not create duplicate records or unnecessary updates.
+
+Success marker:
+
+`INCREMENTAL_MONGODB_MERGE_SUCCESS`
+
+### Phase 6E — Analytical Aggregate Refresh
+
+Implementation:
+
+`database/refresh_aggregates.py`
+
+The aggregate refresh recalculates analytical summaries from the complete MongoDB complaint collection.
+
+The process stages and validates replacement collections, creates backups of existing aggregates, and replaces the live collections after validation.
+
+The six collection replacements occur sequentially rather than in a single atomic transaction. Operational recovery procedures remain an area for improvement.
+
+Preview:
+
+```powershell
+python database/refresh_aggregates.py
+```
+
+Apply:
+
+```powershell
+python database/refresh_aggregates.py --apply
+```
+
+Validated aggregate results:
+
+| Collection          | Groups | Complaint count sum |
+| ------------------- | -----: | ------------------: |
+| monthly_trends      |    180 |             541,950 |
+| issue_statistics    |    101 |             541,950 |
+| company_statistics  |  1,301 |             541,950 |
+| state_statistics    |     64 |             541,950 |
+| channel_statistics  |      6 |             541,950 |
+| response_statistics |     14 |             541,950 |
+
+All six aggregate totals reconcile with the complete complaint collection.
+
+Success markers:
+
+`AGGREGATE_REFRESH_SUCCESS`
+
+`ALL_SIX_AGGREGATES_VALIDATED`
+
+### Phase 6F — Single-Command Pipeline Orchestration
+
+Implementation:
+
+`scripts/run_incremental_pipeline.py`
+
+The orchestrator coordinates the incremental workflow from extraction through database validation.
+
+Its main responsibilities include:
+
+1. Inspecting existing extraction manifests.
+2. Reusing existing validated runs when available.
+3. Extracting both product categories for dates without existing runs.
+4. Uploading raw data and manifests to MinIO.
+5. Checking Docker services.
+6. Running incremental Apache Spark processing.
+7. Validating the Spark quality report.
+8. Previewing and applying the MongoDB merge.
+9. Refreshing aggregates when required.
+10. Validating complaint totals and analytical aggregate reconciliation.
+11. Saving an execution report.
+
+The orchestrator prevents simultaneous apply runs through a local lock file. This lock is intended for orchestrated runs and does not prevent independent manual scripts from running.
+
+#### Prerequisites
+
+Activate the Python virtual environment and start the infrastructure:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+
+docker compose --profile processing up -d
+
+docker compose --profile processing ps
+```
+
+#### Preview Mode
+
+```powershell
+python scripts/run_incremental_pipeline.py --date 2026-11-13
+```
+
+Preview mode inspects the existing data and displays the planned execution steps without modifying MongoDB.
+
+Success marker:
+
+`PIPELINE_PREVIEW_SUCCESS`
+
+#### Apply Mode
+
+```powershell
+python scripts/run_incremental_pipeline.py --date 2026-11-13 --apply
+```
+
+Apply mode executes the incremental processing workflow.
+
+The validated November 13 rerun reused the existing extraction batches, uploaded the raw artifacts, processed 17 records with Spark, and confirmed that no new MongoDB changes were required.
+
+The orchestrator correctly skipped aggregate rebuilding because the collections were already synchronized.
+
+#### Validated Integration Test
+
+Execution date: November 14, 2026.
+
+Target CFPB received date: November 13, 2026.
+
+| Validation metric               |  Result |
+| ------------------------------- | ------: |
+| Existing extraction runs        |       2 |
+| Source records                  |      17 |
+| Spark curated records           |      17 |
+| MongoDB complaints before       | 541,950 |
+| Newly inserted complaints       |       0 |
+| Modified complaints             |       0 |
+| MongoDB complaints after        | 541,950 |
+| Aggregate collections validated |       6 |
+| Aggregate reconciliation        |  Passed |
+| Pipeline execution status       | Success |
+
+Success marker:
+
+`INCREMENTAL_PIPELINE_SUCCESS`
+
+Execution reports are saved under:
+
+`logs/incremental_pipeline/`
+
+The successful test demonstrates orchestration, source reuse, processing consistency, MongoDB idempotency, and aggregate reconciliation.
+
+### Operational Limitations and Future Improvements
+
+The following improvements are planned:
+
+- Test the orchestrator with a new date requiring fresh extraction and insertion.
+- Add recovery procedures for interrupted extractions and partial aggregate refreshes.
+- Implement scheduled daily execution.
+- Add a rolling lookback window to help capture late-published complaints.
+- Improve CSV header handling and reduce non-critical Spark warnings.
+- Expand automated integration tests and operational monitoring.
+
+### Phase 6 Completion Summary
+
+The historical pipeline produced **541,933** curated credit card complaints.
+
+The incremental pipeline added **17** new complaints.
+
+The MongoDB database now contains **541,950** unique credit card complaints.
+
+All six analytical collections reconcile to this total.
+
+The November 13 incremental batch was successfully rerun through the Phase 6F orchestrator without inserting duplicate complaints or modifying unchanged documents.
+
+**Phase 6F integration validation: Passed.**
