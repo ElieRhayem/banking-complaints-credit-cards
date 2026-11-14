@@ -1,0 +1,18 @@
+
+{
+  "domain": "credit-cards",
+  "legacy_products": [
+    "credit card"
+  ],
+  "mixed_product": "credit card or prepaid card",
+  "mixed_product_allowed_subproducts": [
+    "general-purpose credit card or charge card",
+    "store credit card"
+  ],
+  "date_formats": [
+    "MM/dd/yyyy",
+    "yyyy-MM-dd"
+  ],
+  "max_future_days": 1,
+  "quality_rules_version": "1.0"
+}
