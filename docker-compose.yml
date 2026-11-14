@@ -55,6 +55,33 @@ services:
     networks:
       - banking_network
 
+
+  spark:
+    image: apache/spark:3.5.5
+    profiles:
+      - processing
+    user: "0:0"
+    working_dir: /workspace
+
+    environment:
+      SPARK_LOCAL_IP: 127.0.0.1
+      PYSPARK_PYTHON: python3
+      PYSPARK_DRIVER_PYTHON: python3
+
+    volumes:
+      - ./:/workspace
+
+    command:
+      - /bin/bash
+      - -c
+      - sleep infinity
+
+    mem_limit: 7g
+    cpus: 6
+
+    networks:
+      - banking_network
+
 volumes:
   mongodb_data:
   minio_data:
