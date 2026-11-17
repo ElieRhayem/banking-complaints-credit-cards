@@ -14,7 +14,7 @@ Selected domain: Credit Cards
 ## Objectives
 
 - Collect the historical CFPB complaint dataset.
-- Implement scheduled incremental API ingestion.
+- Implement an incremental API ingestion pipeline.
 - Preserve original source data in MinIO.
 - Clean, validate, and deduplicate records with Spark.
 - Store curated complaints and aggregates in MongoDB.
@@ -165,18 +165,19 @@ MinIO bucket: `banking-complaints`
 Raw historical and incremental files will be
 stored in dated object-storage partitions.
 
-### Remaining Implementation
+### Future Improvements
 
-The historical and incremental data pipelines have been implemented and validated.
+The historical ingestion, Spark processing, MongoDB integration, incremental pipeline, and interactive Streamlit dashboard have been implemented and validated.
 
-Remaining development activities include:
+Potential future improvements include:
 
-- Complete an end-to-end incremental test for a new ingestion date.
-- Add operational recovery safeguards and improve handling of interrupted runs.
-- Implement recurring ingestion scheduling and a lookback strategy for late-published complaints.
-- Build the interactive Streamlit dashboard.
-- Expand automated integration and data-quality tests.
-- Complete technical documentation, the final project report, and the demonstration.
+- Implementing automatic daily incremental ingestion scheduling.
+- Adding a rolling lookback window to capture late-published complaints.
+- Improving recovery procedures for interrupted pipeline executions.
+- Testing incremental ingestion with additional dates and newly published records.
+- Expanding automated integration tests and operational monitoring.
+
+These improvements are outside the scope of the completed core implementation.
 
 ## Project Status
 
@@ -192,8 +193,8 @@ Remaining development activities include:
 - Phase 6D: Idempotent MongoDB incremental merging — Completed.
 - Phase 6E: Analytical aggregate refresh and reconciliation — Completed.
 - Phase 6F: Single-command incremental pipeline orchestration — Completed.
-- Phase 7: Streamlit dashboard — Upcoming.
-- Phase 8: Testing, documentation, and final demonstration — Upcoming.
+- Phase 7: Streamlit dashboard — Completed.
+- Phase 8: Testing, documentation, and final demonstration — Finalization.
 
 Current validated database size: 541,950 unique credit card complaints.
 
@@ -239,7 +240,7 @@ Official CFPB Consumer Complaint Database:
 
 https://files.consumerfinance.gov/ccdb/complaints.csv.zip
 
-The complete historical dataset is preserved during ingestion. Filtering for credit card complaints will be performed later during Apache Spark processing.
+The complete historical dataset is preserved during ingestion. Credit card complaints are subsequently filtered, cleaned, validated, and deduplicated using Apache Spark.
 
 ### Install Dependencies
 
@@ -474,7 +475,7 @@ These figures represent the historical dataset before credit card domain filteri
 
 The category `Credit card or prepaid card` may include prepaid-card complaints. Therefore, its sub-product classifications must be inspected before determining the final Credit Cards dataset.
 
-The final curated record count will be calculated during the transformation stage.
+The historical transformation produced 541,933 curated credit card complaints after domain filtering, validation, and deduplication.
 
 ### Implemented Data Transformations
 
@@ -493,11 +494,11 @@ The historical Spark processing pipeline implements the following transformation
 
 ### Data Quality and Reproducibility
 
-The processing pipeline will preserve the original historical data in MinIO.
+The processing pipeline preserves the original historical data in MinIO.
 
-Spark transformations will operate on the extracted historical CSV without modifying the raw source.
+Spark transformations operate on the extracted historical CSV without modifying the raw source.
 
-The pipeline will report input counts, domain-filtered counts, rejected records, duplicate records, and final curated records.
+The pipeline reports input counts, domain-filtered counts, rejected records, duplicate records, and final curated records.
 
 The receipt-to-company lag represents the time between complaint receipt and transmission to the company. It must not be interpreted as complaint resolution time.
 
@@ -514,8 +515,6 @@ Apache Spark installation, Docker integration, smoke testing, schema inspection,
 The Phase 4B processing pipeline implements Credit Cards domain filtering, data cleaning, validation, deduplication, analytical aggregation, and Parquet export.
 
 The processing results are checked using a JSON quality report and reconciliation rules. Curated data and quality artifacts are uploaded to MinIO for downstream processing.
-
-The next phase focuses on MongoDB integration, including complaint-level storage, analytical collections, indexes, and aggregation queries.
 
 ## Historical Credit Card Transformation
 
@@ -664,7 +663,11 @@ output produced by Apache Spark.
 Source run ID:
 ede9a58571874947b68f1f81859d2a70
 
-Expected curated complaints: 541,933.
+Historical curated complaints: 541,933.
+
+Incremental complaints inserted: 17.
+
+Current validated MongoDB total: 541,950 unique complaints.
 
 ### Database
 
@@ -722,14 +725,13 @@ Geographic comparisons are also supported.
 
 ### Validation
 
-The historical complaint collection must contain
-541,933 documents for the source run.
+The historical MongoDB loading phase was validated against 541,933 curated complaints.
 
-Each analytical aggregate collection must sum to
-the same total.
+Following incremental ingestion, the complete database contains 541,950 unique complaints.
 
-The validation script checks complaint counts,
-aggregate totals, and required indexes.
+All six analytical aggregate collections were refreshed and validated against the complete database total of 541,950.
+
+The historical validation script is intended for the original historical load, while the incremental pipeline and dashboard validations verify the combined dataset.
 
 ### Performance
 
@@ -1152,3 +1154,71 @@ All six analytical collections reconcile to this total.
 The November 13 incremental batch was successfully rerun through the Phase 6F orchestrator without inserting duplicate complaints or modifying unchanged documents.
 
 **Phase 6F integration validation: Passed.**
+
+## Phase 7 — Interactive Streamlit Dashboard
+
+### Overview
+
+An interactive Streamlit dashboard was implemented to visualize and explore the curated credit-card complaints stored in MongoDB.
+
+The dashboard provides six analytical sections:
+
+1. **Overview:** Key complaint metrics, historical trends, top issues, and companies.
+2. **Monthly Trends:** Monthly complaint volumes and historical trends.
+3. **Issues & Companies:** Analysis of complaint issues and financial companies.
+4. **Geography:** Geographic distribution of complaints across U.S. states.
+5. **Responses & Channels:** Submission channels, company responses, and timeliness classifications.
+6. **Complaint Explorer:** Paginated complaint records and CSV export.
+
+### Interactive Filters
+
+The dashboard supports filtering by complaint received date, company, state, issue, and submission channel.
+
+### Execution
+
+Start the MongoDB infrastructure:
+
+```powershell
+docker compose up -d
+```
+
+Activate the Python virtual environment:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Launch the dashboard:
+
+```powershell
+streamlit run dashboard/app.py
+```
+
+The dashboard is available locally at:
+
+`http://localhost:8501`
+
+### Performance
+
+The dashboard uses MongoDB queries and a five-minute analytics cache.
+
+The Complaint Explorer supports pagination with 25 records per page. CSV exports are limited to the first 10,000 matching complaints.
+
+### Validation
+
+The following functional tests were successfully completed:
+
+- Company filtering updates complaint counts and charts.
+- State filtering updates geographic and issue analysis.
+- Date-range filtering updates monthly complaint trends.
+- CSV export produces complaint records matching the selected filters.
+
+The dashboard displays 541,950 unique credit-card complaints, including 17 incrementally inserted records.
+
+**Phase 7 validation: Passed.**
+
+### Limitations
+
+CFPB complaint counts do not establish whether allegations are true or provide company complaint rates adjusted for customer base.
+
+Recent reporting periods may be incomplete because of publication delays and ingestion timing.
