@@ -189,7 +189,6 @@ def response_timeliness(query):
 def fetch_complaints(query, page):
     projection = {
         "_id": 0,
-        "complaint_id": 1,
         "received_date": 1,
         "company": 1,
         "product": 1,
@@ -217,7 +216,6 @@ def fetch_complaints(query, page):
 def export_complaints(query):
     projection = {
         "_id": 0,
-        "complaint_id": 1,
         "received_date": 1,
         "company": 1,
         "product": 1,
@@ -326,6 +324,31 @@ def main():
 
     earliest = metadata["earliest"].date()
     latest = metadata["latest"].date()
+
+    st.subheader("Data Freshness & Quality")
+
+    freshness_a, freshness_b, freshness_c = st.columns(3)
+
+    freshness_a.metric(
+        "Latest complaint received",
+        latest.strftime("%Y-%m-%d"),
+    )
+
+    freshness_b.metric(
+        "Database complaints",
+        f"{metadata['total']:,}",
+    )
+
+    freshness_c.metric(
+        "Data availability",
+        "Available",
+    )
+
+    st.caption(
+        "The latest complaint date is not necessarily the latest "
+        "ingestion date. Data availability does not certify that "
+        "the latest incremental quality gate passed."
+    )
 
     st.sidebar.header("Filters")
 

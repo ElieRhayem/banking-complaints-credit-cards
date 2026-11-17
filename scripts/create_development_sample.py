@@ -18,7 +18,7 @@ FIELDS = [
     "state",
     "submitted_via",
     "company_response_to_consumer",
-    "timely",
+    "timely_response_normalized",
 ]
 
 def main():

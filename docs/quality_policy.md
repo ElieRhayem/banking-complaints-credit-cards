@@ -17,15 +17,15 @@ Other products are excluded from the credit-card analytical dataset.
 
 ## 3. Quality Rules
 
-| Dimension | Rule | Treatment |
-|---|---|---|
-| Uniqueness | Complaint ID must be present and unique | Reject invalid IDs; deduplicate repeated IDs |
-| Completeness | Required fields must satisfy the processing schema | Reject records that fail mandatory validation; report optional missingness |
-| Validity | Dates must parse correctly | Reject records with invalid mandatory dates |
-| Product domain | Product must belong to the approved credit-card domain | Exclude other products |
-| Categorical consistency | Normalize supported categorical values | Standardize where appropriate; flag suspicious values |
-| Timeliness | Track source dates and ingestion timestamps | Report freshness and publication delays |
-| Integrity | Reconcile source, excluded, rejected, duplicate and curated counts | Fail validation when reconciliation is inconsistent |
+| Dimension               | Rule                                                               | Treatment                                                                  |
+| ----------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| Uniqueness              | Complaint ID must be present and unique                            | Reject invalid IDs; deduplicate repeated IDs                               |
+| Completeness            | Required fields must satisfy the processing schema                 | Reject records that fail mandatory validation; report optional missingness |
+| Validity                | Dates must parse correctly                                         | Reject records with invalid mandatory dates                                |
+| Product domain          | Product must belong to the approved credit-card domain             | Exclude other products                                                     |
+| Categorical consistency | Normalize supported categorical values                             | Standardize where appropriate; flag suspicious values                      |
+| Timeliness              | Track source dates and ingestion timestamps                        | Report freshness and publication delays                                    |
+| Integrity               | Reconcile source, excluded, rejected, duplicate and curated counts | Fail validation when reconciliation is inconsistent                        |
 
 ## 4. Acceptance Criteria
 
@@ -46,15 +46,15 @@ Historical source run ID:
 
 ede9a58571874947b68f1f81859d2a70
 
-| Metric | Result |
-|---|---:|
-| Source records | 18,699,649 |
-| Non-domain records | 18,157,716 |
-| Domain candidates | 541,933 |
-| Rejected records | 0 |
-| Duplicate records | 0 |
-| Curated records | 541,933 |
-| Suspicious records retained | 1,162 |
+| Metric                      |     Result |
+| --------------------------- | ---------: |
+| Source records              | 18,699,649 |
+| Non-domain records          | 18,157,716 |
+| Domain candidates           |    541,933 |
+| Rejected records            |          0 |
+| Duplicate records           |          0 |
+| Curated records             |    541,933 |
+| Suspicious records retained |      1,162 |
 
 Historical reconciliation: PASSED.
 
@@ -70,7 +70,7 @@ The validated incremental run inserted 17 complaints, increasing the MongoDB tot
 
 - The historical CFPB dataset contains missing optional fields.
 - Suspicious records are retained unless mandatory rejection conditions are violated.
-- Incremental date-based extraction does not yet use a rolling lookback window.
+- Incremental extraction uses a two-day rolling lookback window to refresh previously processed dates and capture late-published complaints.
 - Some complaints may be published after their original received date.
 - The latest month may be incomplete.
 - Historical source quality does not imply that all submitted complaints are accurate or verified.
