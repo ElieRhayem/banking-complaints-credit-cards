@@ -50,10 +50,62 @@ def main():
     with open(RULES_PATH, encoding="utf-8") as f:
         rules = json.load(f)
 
-    manifests = sorted(INPUT_ROOT.glob("run_id=*/manifest.json"))
+    selection_path = INPUT_ROOT / "selected_runs.json"
 
-    if not manifests:
-        raise RuntimeError("No incremental manifests found")
+    if not selection_path.is_file():
+        raise RuntimeError(
+            f"Missing snapshot selection: {selection_path}"
+        )
+
+    selection = json.loads(selection_path.read_text(encoding="utf-8"))
+
+    if selection.get("date") != TARGET_DATE:
+        raise RuntimeError("Snapshot selection date mismatch")
+
+    selected = selection.get("selected_runs", {})
+
+    required_products = {
+        "Credit card",
+        "Credit card or prepaid card"
+    }
+
+    if not isinstance(selected, dict) or set(selected) != required_products:
+        raise RuntimeError("Exactly two product selections are required")
+
+    manifests = []
+
+    for product in sorted(required_products):
+        run_id = selected[product]
+
+        if (
+            not isinstance(run_id, str)
+            or not run_id
+            or "/" in run_id
+            or "\\" in run_id
+        ):
+            raise RuntimeError(f"Invalid run ID for {product}")
+
+        manifest_path = INPUT_ROOT / f"run_id={run_id}" / "manifest.json"
+
+        if not manifest_path.is_file():
+            raise RuntimeError(
+                f"Selected manifest not found: {manifest_path}"
+            )
+
+        manifest = json.loads(
+            manifest_path.read_text(encoding="utf-8")
+        )
+
+        if (
+            manifest.get("run_id") != run_id
+            or manifest.get("requested_product") != product
+            or manifest.get("requested_date") != TARGET_DATE
+        ):
+            raise RuntimeError(
+                f"Selected manifest mismatch: {manifest_path}"
+            )
+
+        manifests.append(manifest_path)
 
     paths = []
     source_expected = 0

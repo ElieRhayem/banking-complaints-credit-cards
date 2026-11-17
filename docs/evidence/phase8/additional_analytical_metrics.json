@@ -1,0 +1,181 @@
+{
+  "generated_at_utc": "2026-11-17T13:44:34.948576+00:00",
+  "total_complaints": 542071,
+  "monthly_changes": [
+    {
+      "month": "2025-12",
+      "complaints": 7859,
+      "previous_month": "2025-11",
+      "previous_complaints": 6861,
+      "change_pct": 14.55
+    },
+    {
+      "month": "2026-01",
+      "complaints": 9516,
+      "previous_month": "2025-12",
+      "previous_complaints": 7859,
+      "change_pct": 21.08
+    },
+    {
+      "month": "2026-02",
+      "complaints": 7401,
+      "previous_month": "2026-01",
+      "previous_complaints": 9516,
+      "change_pct": -22.23
+    },
+    {
+      "month": "2026-03",
+      "complaints": 8327,
+      "previous_month": "2026-02",
+      "previous_complaints": 7401,
+      "change_pct": 12.51
+    },
+    {
+      "month": "2026-04",
+      "complaints": 8229,
+      "previous_month": "2026-03",
+      "previous_complaints": 8327,
+      "change_pct": -1.18
+    },
+    {
+      "month": "2026-05",
+      "complaints": 7924,
+      "previous_month": "2026-04",
+      "previous_complaints": 8229,
+      "change_pct": -3.71
+    },
+    {
+      "month": "2026-06",
+      "complaints": 7468,
+      "previous_month": "2026-05",
+      "previous_complaints": 7924,
+      "change_pct": -5.75
+    },
+    {
+      "month": "2026-07",
+      "complaints": 8124,
+      "previous_month": "2026-06",
+      "previous_complaints": 7468,
+      "change_pct": 8.78
+    },
+    {
+      "month": "2026-08",
+      "complaints": 8387,
+      "previous_month": "2026-07",
+      "previous_complaints": 8124,
+      "change_pct": 3.24
+    },
+    {
+      "month": "2026-09",
+      "complaints": 8572,
+      "previous_month": "2026-08",
+      "previous_complaints": 8387,
+      "change_pct": 2.21
+    },
+    {
+      "month": "2026-10",
+      "complaints": 4175,
+      "previous_month": "2026-09",
+      "previous_complaints": 8572,
+      "change_pct": -51.29
+    },
+    {
+      "month": "2026-11",
+      "complaints": 138,
+      "previous_month": "2026-10",
+      "previous_complaints": 4175,
+      "change_pct": -96.69
+    }
+  ],
+  "top_sub_issues": [
+    {
+      "_id": "Credit card company isn't resolving a dispute about a purchase on your statement",
+      "count": 84123
+    },
+    {
+      "_id": "Card was charged for something you did not purchase with the card",
+      "count": 29238
+    },
+    {
+      "_id": "Problem with fees",
+      "count": 28177
+    },
+    {
+      "_id": "Problem during payment process",
+      "count": 26744
+    },
+    {
+      "_id": "Account status incorrect",
+      "count": 26728
+    },
+    {
+      "_id": "Was not notified of investigation status or results",
+      "count": 24866
+    },
+    {
+      "_id": "Other problem",
+      "count": 23657
+    },
+    {
+      "_id": "Company closed your account",
+      "count": 23448
+    },
+    {
+      "_id": "Card opened without my consent or knowledge",
+      "count": 22198
+    },
+    {
+      "_id": "Application denied",
+      "count": 13321
+    }
+  ],
+  "timely_response_categories": [
+    {
+      "_id": "Yes",
+      "count": 537993
+    },
+    {
+      "_id": "No",
+      "count": 4078
+    }
+  ],
+  "receipt_to_company_lag": [
+    {
+      "_id": null,
+      "average_days": 1.7101896991915462,
+      "minimum_days": 0,
+      "maximum_days": 1962,
+      "records": 540909
+    }
+  ],
+  "field_completeness": {
+    "company": {
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    "issue": {
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    "sub_issue": {
+      "missing": 89529,
+      "missing_pct": 16.52
+    },
+    "state": {
+      "missing": 5330,
+      "missing_pct": 0.98
+    },
+    "submitted_via": {
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    "date_sent_to_company": {
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    "company_response_to_consumer": {
+      "missing": 0,
+      "missing_pct": 0.0
+    }
+  }
+}

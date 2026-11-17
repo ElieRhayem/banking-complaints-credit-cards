@@ -169,10 +169,45 @@ def main():
     if not date_dir.is_dir():
         raise RuntimeError(f"No extraction directory: {date_dir}")
 
-    manifests = sorted(date_dir.glob("run_id=*/manifest.json"))
+    selection_path = date_dir / "selected_runs.json"
 
-    if not manifests:
-        raise RuntimeError("No incremental manifests found")
+    if not selection_path.is_file():
+        raise RuntimeError(
+            f"Snapshot selection is missing: {selection_path}"
+        )
+
+    selection = json.loads(selection_path.read_text(encoding="utf-8"))
+
+    if selection.get("date") != args.date:
+        raise RuntimeError("Snapshot selection date mismatch")
+
+    selected = selection.get("selected_runs", {})
+    required = {"Credit card", "Credit card or prepaid card"}
+
+    if set(selected) != required:
+        raise RuntimeError("Both product selections are required")
+
+    manifests = []
+
+    for product, run_id in selected.items():
+        if not isinstance(run_id, str) or not run_id:
+            raise RuntimeError(f"Invalid run ID for {product}")
+
+        manifest_path = date_dir / f"run_id={run_id}" / "manifest.json"
+
+        if not manifest_path.is_file():
+            raise RuntimeError(f"Selected manifest missing: {manifest_path}")
+
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+        if (
+            manifest.get("run_id") != run_id
+            or manifest.get("requested_product") != product
+            or manifest.get("requested_date") != args.date
+        ):
+            raise RuntimeError(f"Selected manifest mismatch: {manifest_path}")
+
+        manifests.append(manifest_path)
 
     total_records = 0
 

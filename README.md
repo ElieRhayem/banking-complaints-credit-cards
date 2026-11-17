@@ -165,17 +165,18 @@ MinIO bucket: `banking-complaints`
 Raw historical and incremental files will be
 stored in dated object-storage partitions.
 
-### Future Improvements
+## Future Improvements
 
 The historical ingestion, Spark processing, MongoDB integration, incremental pipeline, and interactive Streamlit dashboard have been implemented and validated.
 
+Automated daily incremental ingestion has been configured using Windows Task Scheduler. A two-day rolling lookback is implemented to capture late-arriving complaints, and the incremental pipeline includes quality-gate validation and recovery safeguards.
+
 Potential future improvements include:
 
-- Implementing automatic daily incremental ingestion scheduling.
-- Adding a rolling lookback window to capture late-published complaints.
-- Improving recovery procedures for interrupted pipeline executions.
-- Testing incremental ingestion with additional dates and newly published records.
+- Deploying the scheduled pipeline on an always-on server or cloud environment.
 - Expanding automated integration tests and operational monitoring.
+- Improving recovery from failures occurring during multi-collection aggregate replacement.
+- Optimizing incremental processing performance for larger daily workloads.
 
 These improvements are outside the scope of the completed core implementation.
 
@@ -196,9 +197,11 @@ These improvements are outside the scope of the completed core implementation.
 - Phase 7: Streamlit dashboard — Completed.
 - Phase 8: Testing, documentation, and final demonstration — Finalization.
 
-Current validated database size: 541,950 unique credit card complaints.
+Latest validated database size (November 17, 2026): **542,071 unique credit card complaints**, including incremental processing through November 16, 2026.
 
-Phase 6F validation: Successful end-to-end integration test and idempotent rerun.
+All six analytical aggregate collections reconcile with the latest validated database total.
+
+Automated daily incremental ingestion is configured and enabled. The first unattended scheduled execution is pending verification.
 
 ## Academic Context
 
@@ -820,7 +823,7 @@ The second category is filtered using the approved sub-product rules in `config/
 
 The API's CSV response was observed to ignore the tested `size` and `frm` pagination parameters. Therefore, the implemented extraction uses individual date and product requests rather than relying on offset pagination.
 
-This approach does not guarantee capture of complaints published after their original received date. A scheduled lookback strategy remains a planned improvement.
+This approach does not guarantee capture of complaints published after their original received date. A two-day rolling lookback strategy is implemented through the incremental window controller. Previously processed dates are refreshed to capture complaints published after their original received date.
 
 ### Phase 6A — Incremental Extraction
 
@@ -1132,14 +1135,18 @@ The successful test demonstrates orchestration, source reuse, processing consist
 
 ### Operational Limitations and Future Improvements
 
-The following improvements are planned:
+The incremental pipeline now supports scheduled daily execution, a two-day rolling lookback, and refreshes of previously processed dates to capture late-arriving complaints.
 
-- Test the orchestrator with a new date requiring fresh extraction and insertion.
-- Add recovery procedures for interrupted extractions and partial aggregate refreshes.
-- Implement scheduled daily execution.
-- Add a rolling lookback window to help capture late-published complaints.
-- Improve CSV header handling and reduce non-critical Spark warnings.
-- Expand automated integration tests and operational monitoring.
+The pipeline also includes quality-gate validation, checkpoint management, snapshot-selection recovery, and idempotent MongoDB upserts.
+
+Remaining operational limitations include:
+
+- Automatic execution depends on the Windows computer and required Docker services being available.
+- The first unattended Windows Task Scheduler execution has not yet been verified.
+- Aggregate collection replacements are sequential rather than a single atomic transaction.
+- Additional monitoring and recovery automation would improve production reliability.
+
+The pipeline has successfully processed real incremental data through November 16, 2026.
 
 ### Phase 6 Completion Summary
 
@@ -1222,3 +1229,108 @@ The dashboard displays 541,950 unique credit-card complaints, including 17 incre
 CFPB complaint counts do not establish whether allegations are true or provide company complaint rates adjusted for customer base.
 
 Recent reporting periods may be incomplete because of publication delays and ingestion timing.
+
+---
+
+## Phase 8 — Final Technical Validation and Reproducibility
+
+### Automated Daily Incremental Ingestion
+
+The platform supports automated daily incremental ingestion using Windows Task Scheduler.
+
+Configuration:
+
+- **Task name:** `BankingComplaintsIncremental`
+- **Schedule:** Daily at 8:00 PM, local Windows time
+- **Entry point:** `scripts/scheduled_incremental.py`
+- **Window controller:** `scripts/run_incremental_window.py`
+- **Maximum processing window:** 7 days
+- **Late-arrival lookback:** 2 days
+- **Checkpoint:** `logs/incremental_pipeline/watermark.json`
+
+The controller processes new dates and refreshes overlapping dates to capture late-arriving complaints. The checkpoint advances only after successful processing of each new date.
+
+The scheduled task is enabled. Its first unattended execution remains to be verified.
+
+Automatic execution requires the Windows computer to be running and the Docker services to be available. A completely shut-down computer cannot execute the task.
+
+Inspect the scheduled task:
+
+```powershell
+Get-ScheduledTask -TaskName "BankingComplaintsIncremental"
+Get-ScheduledTaskInfo -TaskName "BankingComplaintsIncremental"
+```
+
+Preview the incremental processing window without modifying data:
+
+```powershell
+python scripts/run_incremental_window.py --through 2026-11-16 --max-days 7
+```
+
+The preview completed successfully with `WINDOW_PREVIEW_SUCCESS`.
+
+### Development Sample
+
+A reproducible development sample can be generated from the curated MongoDB collection.
+
+```powershell
+python scripts/create_development_sample.py --limit 1000
+```
+
+The script generates:
+
+`data/samples/credit_card_complaints_sample.csv`
+
+The sample contains selected analytical fields and excludes complaint narratives. The generated CSV is excluded from Git.
+
+Validation completed successfully with 1,000 exported records.
+
+### Python Dependencies
+
+Python dependencies are separated by component and pinned to the tested versions.
+
+Install them using:
+
+```powershell
+python -m pip install -r requirements-ingestion.txt
+python -m pip install -r requirements-database.txt
+python -m pip install -r requirements-dashboard.txt
+```
+
+Dependency consistency was verified using:
+
+```powershell
+python -m pip check
+```
+
+Result: `No broken requirements found.`
+
+### Quality-Gate and Recovery Testing
+
+The incremental pipeline includes validation of Spark quality reports before MongoDB write operations.
+
+An intentionally invalid Spark quality report was tested. The test confirmed that:
+
+- Invalid quality results were rejected.
+- MongoDB write stages were not reached.
+- The previous snapshot selection was restored.
+- A failure report was generated.
+
+Test evidence is preserved under:
+
+`docs/evidence/phase8/`
+
+### Latest Verified Analytical State
+
+As of November 17, 2026:
+
+- **MongoDB complaints:** 542,071
+- **Analytical aggregate collections:** 6
+- **Aggregate reconciliation:** Passed
+- **Latest successfully processed date:** November 16, 2026
+- **Incremental window execution:** Passed
+- **Quality-gate failure simulation:** Passed
+- **Development sample generation:** Passed
+- **Scheduled task configuration:** Enabled; first unattended execution pending verification
+
+The complaint count represents the validated state at the time of testing. It may change following subsequent incremental ingestion runs.
