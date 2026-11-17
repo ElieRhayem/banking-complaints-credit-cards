@@ -1,0 +1,33 @@
+{
+  "total_complaints": 541950,
+  "monthly_trends": {
+    "total": 541950,
+    "passed": true
+  },
+  "issue_statistics": {
+    "total": 541950,
+    "passed": true
+  },
+  "company_statistics": {
+    "total": 541950,
+    "passed": true
+  },
+  "state_statistics": {
+    "total": 541950,
+    "passed": true
+  },
+  "channel_statistics": {
+    "total": 541950,
+    "passed": true
+  },
+  "response_statistics": {
+    "total": 541950,
+    "passed": true
+  },
+  "required_fields_passed": true,
+  "company_filter_passed": true,
+  "state_filter_passed": true,
+  "complaint_explorer_passed": true,
+  "status": "success",
+  "validated_at_utc": "2026-11-17T10:52:05.588636+00:00"
+}
