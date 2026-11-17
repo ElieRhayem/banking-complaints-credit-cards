@@ -1334,3 +1334,20 @@ As of November 17, 2026:
 - **Scheduled task configuration:** Enabled; first unattended execution pending verification
 
 The complaint count represents the validated state at the time of testing. It may change following subsequent incremental ingestion runs.
+
+### Verified Automated Execution — November 17, 2026
+
+The first unattended Windows Task Scheduler execution completed successfully on November 17, 2026, at 8:00 PM local time.
+
+- Scheduled task: `BankingComplaintsIncremental`
+- Task result: `0` (success)
+- Pipeline status: `INCREMENTAL_PIPELINE_SUCCESS`
+- Window status: `INCREMENTAL_WINDOW_SUCCESS`
+- Latest processed date: November 16, 2026
+- MongoDB complaints: 542,071
+- Aggregate reconciliation: Passed for all six collections
+- Next scheduled execution: November 18, 2026, at 8:00 PM
+
+The execution processed 27 existing complaints without inserting duplicates or modifying unchanged records. Since the aggregate collections were already synchronized, the pipeline correctly skipped unnecessary aggregate rebuilding.
+
+The Streamlit dashboard also includes a data freshness and availability indicator, displaying the latest complaint received date and current MongoDB record count.
