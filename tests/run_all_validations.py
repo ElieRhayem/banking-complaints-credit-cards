@@ -15,6 +15,34 @@ CHECKS = [
             "-p", "test_quality_gate.py", "-v"
         ],
     ),
+
+    (
+        "Incremental collector tests",
+        [
+            sys.executable, "-m", "unittest",
+            "discover", "-s", "tests",
+            "-p", "test_incremental_collector.py", "-v"
+        ],
+    ),
+
+    (
+        "Incremental count completeness tests",
+        [
+            sys.executable, "-m", "unittest",
+            "discover", "-s", "tests",
+            "-p", "test_incremental_count_completeness.py", "-v"
+        ],
+    ),
+
+    (
+        "Incremental MongoDB merge tests",
+        [
+            sys.executable, "-m", "unittest",
+            "discover", "-s", "tests",
+            "-p", "test_incremental_merge.py", "-v"
+        ],
+    ),
+
     (
         "Processed-data validation",
         [sys.executable, "tests/validate_processed.py"],

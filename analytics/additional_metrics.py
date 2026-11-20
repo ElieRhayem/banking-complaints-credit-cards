@@ -96,10 +96,9 @@ def main():
             }}
         ]))
 
-        # 5. Missingness
         fields = [
             "company", "issue", "sub_issue", "state",
-            "submitted_via", "date_sent_to_company",
+            "submitted_via", "sent_date",
             "company_response_to_consumer"
         ]
 

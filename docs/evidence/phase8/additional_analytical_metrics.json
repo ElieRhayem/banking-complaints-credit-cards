@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-17T13:44:34.948576+00:00",
-  "total_complaints": 542071,
+  "generated_at_utc": "2026-11-20T13:19:41.141503+00:00",
+  "total_complaints": 542213,
   "monthly_changes": [
     {
       "month": "2025-12",
@@ -81,32 +81,32 @@
     },
     {
       "month": "2026-11",
-      "complaints": 138,
+      "complaints": 280,
       "previous_month": "2026-10",
       "previous_complaints": 4175,
-      "change_pct": -96.69
+      "change_pct": -93.29
     }
   ],
   "top_sub_issues": [
     {
       "_id": "Credit card company isn't resolving a dispute about a purchase on your statement",
-      "count": 84123
+      "count": 84160
     },
     {
       "_id": "Card was charged for something you did not purchase with the card",
-      "count": 29238
+      "count": 29244
     },
     {
       "_id": "Problem with fees",
-      "count": 28177
+      "count": 28182
     },
     {
       "_id": "Problem during payment process",
-      "count": 26744
+      "count": 26748
     },
     {
       "_id": "Account status incorrect",
-      "count": 26728
+      "count": 26731
     },
     {
       "_id": "Was not notified of investigation status or results",
@@ -114,25 +114,25 @@
     },
     {
       "_id": "Other problem",
-      "count": 23657
+      "count": 23660
     },
     {
       "_id": "Company closed your account",
-      "count": 23448
+      "count": 23452
     },
     {
       "_id": "Card opened without my consent or knowledge",
-      "count": 22198
+      "count": 22229
     },
     {
       "_id": "Application denied",
-      "count": 13321
+      "count": 13324
     }
   ],
   "timely_response_categories": [
     {
       "_id": "Yes",
-      "count": 537993
+      "count": 538135
     },
     {
       "_id": "No",
@@ -142,10 +142,10 @@
   "receipt_to_company_lag": [
     {
       "_id": null,
-      "average_days": 1.7101896991915462,
+      "average_days": 1.709751945750031,
       "minimum_days": 0,
       "maximum_days": 1962,
-      "records": 540909
+      "records": 541051
     }
   ],
   "field_completeness": {
@@ -159,7 +159,7 @@
     },
     "sub_issue": {
       "missing": 89529,
-      "missing_pct": 16.52
+      "missing_pct": 16.51
     },
     "state": {
       "missing": 5330,
@@ -169,7 +169,7 @@
       "missing": 0,
       "missing_pct": 0.0
     },
-    "date_sent_to_company": {
+    "sent_date": {
       "missing": 0,
       "missing_pct": 0.0
     },

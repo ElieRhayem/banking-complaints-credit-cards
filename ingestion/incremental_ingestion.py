@@ -22,7 +22,7 @@ EXPECTED_COLUMNS = [
 ]
 
 MAX_SAFE_RECORDS = 90000
-
+MAX_CSV_BYTES = 100 * 1024 * 1024
 
 def make_session():
     session = requests.Session()
@@ -54,7 +54,25 @@ def fetch_csv(session, target_date, product):
         raise RuntimeError("API did not return a CSV response")
 
     content = response.content
-    text = content.decode("utf-8-sig")
+
+    if len(content) > MAX_CSV_BYTES:
+        raise RuntimeError(
+          "CSV response exceeds the configured "
+          "100 MiB safety limit"
+    )
+
+    if not content:
+        raise RuntimeError(
+            "API returned an empty response body"
+        )
+
+    try:
+        text = content.decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise RuntimeError(
+            "API response is not valid UTF-8 CSV"
+        ) from exc
+
     reader = csv.DictReader(io.StringIO(text))
 
     if reader.fieldnames != EXPECTED_COLUMNS:
@@ -92,6 +110,53 @@ def fetch_csv(session, target_date, product):
 
     return content, len(records)
 
+def fetch_expected_count(session, target_date, product):
+    params = {
+        "date_received_min": target_date,
+        "date_received_max": target_date,
+        "product": product,
+        "size": 0,
+        "no_aggs": "true",
+    }
+
+    response = session.get(
+        API_URL,
+        params=params,
+        timeout=(15, 45),
+    )
+    response.raise_for_status()
+
+    if "application/json" not in response.headers.get(
+        "Content-Type", ""
+    ).lower():
+        raise RuntimeError("Count API did not return JSON")
+
+    try:
+        data = response.json()
+        total = data["hits"]["total"]
+        count = total["value"]
+        relation = total["relation"]
+    except (ValueError, KeyError, TypeError) as exc:
+        raise RuntimeError(
+            "Invalid CFPB count response"
+        ) from exc
+
+    if relation != "eq":
+        raise RuntimeError(
+            f"CFPB count is not exact: {relation}"
+        )
+
+    if type(count) is not int or count < 0:
+        raise RuntimeError(
+            "Invalid CFPB complaint count"
+        )
+
+    if count >= MAX_SAFE_RECORDS:
+        raise RuntimeError(
+            "Expected count reached the safety threshold"
+        )
+
+    return count
 
 def main():
     parser = argparse.ArgumentParser()
@@ -125,8 +190,18 @@ def main():
     session = make_session()
 
     try:
+        expected_count = fetch_expected_count(
+            session, target_date.isoformat(), args.product
+        )
+
         csv_content, count = fetch_csv(
             session, target_date.isoformat(), args.product
+        )
+
+        if count != expected_count:
+            raise RuntimeError(
+                f"CFPB export count mismatch: "
+                f"expected {expected_count}, received {count}"
         )
 
         csv_path = output_dir / "complaints.csv"
@@ -140,6 +215,9 @@ def main():
             "requested_date": target_date.isoformat(),
             "requested_product": args.product,
             "record_count": count,
+            "expected_record_count": expected_count,
+            "count_verification_passed": True,
+            "count_verification_method": "cfpb_json_hits_total",
             "column_count": len(EXPECTED_COLUMNS),
             "csv_sha256": hashlib.sha256(csv_content).hexdigest(),
             "csv_size_bytes": len(csv_content),
