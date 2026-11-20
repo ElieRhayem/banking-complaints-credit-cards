@@ -1,4 +1,6 @@
-﻿import argparse
+﻿import os
+import uuid
+import argparse
 import json
 import subprocess
 import sys
@@ -14,15 +16,29 @@ def load_watermark():
     state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
     return date.fromisoformat(state["last_successful_date"])
 
+
 def save_watermark(day):
     STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    STATE_PATH.write_text(
-        json.dumps({
-            "last_successful_date": day.isoformat(),
-            "updated_at_utc": datetime.now(timezone.utc).isoformat()
-        }, indent=2),
-        encoding="utf-8"
+
+    payload = {
+        "last_successful_date": day.isoformat(),
+        "updated_at_utc": datetime.now(timezone.utc).isoformat(),
+    }
+
+    temporary = STATE_PATH.parent / (
+        f".watermark.{uuid.uuid4().hex}.tmp"
     )
+
+    try:
+        temporary.write_text(
+            json.dumps(payload, indent=2),
+            encoding="utf-8",
+        )
+
+        os.replace(temporary, STATE_PATH)
+
+    finally:
+        temporary.unlink(missing_ok=True)
 
 def main():
     parser = argparse.ArgumentParser()

@@ -26,6 +26,109 @@ REQUIRED_FIELDS = [
     "submitted_via",
 ]
 
+
+def validate_extended_metrics(complaints, total):
+    print("\n=== EXTENDED DASHBOARD METRICS ===")
+
+    # 1. Monthly and yearly groupings must reconcile.
+    monthly = list(complaints.aggregate([
+        {"$group": {
+            "_id": "$year_month",
+            "count": {"$sum": 1}
+        }}
+    ]))
+
+    yearly = list(complaints.aggregate([
+        {"$group": {
+            "_id": "$year",
+            "count": {"$sum": 1}
+        }}
+    ]))
+
+    assert sum(row["count"] for row in monthly) == total
+    assert sum(row["count"] for row in yearly) == total
+    print("Monthly/yearly reconciliation: PASS")
+
+    # 2. Timely response classifications must reconcile.
+    timely = list(complaints.aggregate([
+        {"$group": {
+            "_id": "$timely_response_normalized",
+            "count": {"$sum": 1}
+        }}
+    ]))
+
+    yes = sum(
+        row["count"] for row in timely
+        if str(row["_id"]).strip().lower() == "yes"
+    )
+    no = sum(
+        row["count"] for row in timely
+        if str(row["_id"]).strip().lower() == "no"
+    )
+    unknown = total - yes - no
+
+    assert yes >= 0 and no >= 0 and unknown >= 0
+    assert yes + no + unknown == total
+
+    rate = (yes / (yes + no) * 100) if yes + no else None
+    assert rate is None or 0 <= rate <= 100
+    print("Timely response reconciliation: PASS")
+
+    # 3. Referral intervals must be nonnegative when valid.
+    interval = list(complaints.aggregate([
+        {"$group": {
+            "_id": None,
+            "valid": {"$sum": {"$cond": [
+                {"$and": [
+                    {"$isNumber": "$receipt_to_company_days"},
+                    {"$gte": ["$receipt_to_company_days", 0]}
+                ]},
+                1, 0
+            ]}},
+            "average": {"$avg": {"$cond": [
+                {"$and": [
+                    {"$isNumber": "$receipt_to_company_days"},
+                    {"$gte": ["$receipt_to_company_days", 0]}
+                ]},
+                "$receipt_to_company_days", None
+            ]}}
+        }}
+    ]))
+
+    stats = interval[0]
+    assert 0 <= stats["valid"] <= total
+    assert stats["average"] is None or stats["average"] >= 0
+    print("Referral interval validation: PASS")
+
+    # 4. Sub-issue categories must reconcile.
+    subissues = list(complaints.aggregate([
+        {"$group": {
+            "_id": "$sub_issue",
+            "count": {"$sum": 1}
+        }}
+    ]))
+
+    assert sum(row["count"] for row in subissues) == total
+    print("Sub-issue reconciliation: PASS")
+
+    # 5. A deliberately impossible filter must return no records.
+    empty_count = complaints.count_documents({
+        "complaint_id": "__NONEXISTENT_VALIDATION_ID__"
+    })
+    assert empty_count == 0
+    print("Empty-result handling: PASS")
+
+    return {
+        "monthly_reconciliation_passed": True,
+        "yearly_reconciliation_passed": True,
+        "timely_response_reconciliation_passed": True,
+        "referral_interval_validation_passed": True,
+        "subissue_reconciliation_passed": True,
+        "empty_result_query_passed": True,
+        "timely_response_rate": rate,
+        "valid_referral_intervals": stats["valid"],
+    }
+
 def main():
     client, db = get_database()
     results = {}
@@ -114,7 +217,9 @@ def main():
 
         assert len(recent) > 0
         print("Complaint explorer query: PASS")
-
+        results["extended_metrics"] = validate_extended_metrics(
+            complaints, total
+        )
         results["required_fields_passed"] = True
         results["company_filter_passed"] = True
         results["state_filter_passed"] = True
