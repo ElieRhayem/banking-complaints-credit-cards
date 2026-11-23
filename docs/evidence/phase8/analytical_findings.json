@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-11-17T13:44:31.462232+00:00",
+  "generated_at_utc": "2026-11-23T07:13:02.586695+00:00",
   "database": "credit_cards_complaints",
-  "total_complaints": 542071,
+  "total_complaints": 542213,
   "top_companies": [
     {
       "_id": "CAPITAL ONE FINANCIAL CORPORATION",
@@ -9,7 +9,7 @@
     },
     {
       "_id": "CITIBANK, N.A.",
-      "count": 68893
+      "count": 68894
     },
     {
       "_id": "JPMORGAN CHASE & CO.",
@@ -17,11 +17,11 @@
     },
     {
       "_id": "SYNCHRONY FINANCIAL",
-      "count": 45881
+      "count": 45882
     },
     {
       "_id": "BANK OF AMERICA, NATIONAL ASSOCIATION",
-      "count": 36935
+      "count": 36982
     },
     {
       "_id": "AMERICAN EXPRESS COMPANY",
@@ -37,109 +37,109 @@
     },
     {
       "_id": "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
-      "count": 19593
+      "count": 19608
     },
     {
       "_id": "WELLS FARGO & COMPANY",
-      "count": 19383
+      "count": 19385
     }
   ],
   "top_issues": [
     {
       "_id": "Problem with a purchase shown on your statement",
-      "count": 116527
+      "count": 116571
     },
     {
       "_id": "Getting a credit card",
-      "count": 55919
+      "count": 55954
     },
     {
       "_id": "Other features, terms, or problems",
-      "count": 49544
+      "count": 49552
     },
     {
       "_id": "Fees or interest",
-      "count": 44468
+      "count": 44478
     },
     {
       "_id": "Incorrect information on your report",
-      "count": 40458
+      "count": 40476
     },
     {
       "_id": "Problem when making payments",
-      "count": 31728
+      "count": 31733
     },
     {
       "_id": "Closing your account",
-      "count": 30815
+      "count": 30824
     },
     {
       "_id": "Problem with a company's investigation into an existing problem",
-      "count": 26800
+      "count": 26803
     },
     {
       "_id": "Advertising and marketing, including promotional offers",
-      "count": 19927
+      "count": 19932
     },
     {
       "_id": "Trouble using your card",
-      "count": 16973
+      "count": 16976
     }
   ],
   "top_states": [
     {
       "_id": "CA",
-      "count": 74569
+      "count": 74601
     },
     {
       "_id": "FL",
-      "count": 51055
+      "count": 51069
     },
     {
       "_id": "TX",
-      "count": 51016
+      "count": 51021
     },
     {
       "_id": "NY",
-      "count": 44881
+      "count": 44887
     },
     {
       "_id": "IL",
-      "count": 23854
+      "count": 23859
     },
     {
       "_id": "GA",
-      "count": 21307
+      "count": 21311
     },
     {
       "_id": "NJ",
-      "count": 21056
+      "count": 21059
     },
     {
       "_id": "PA",
-      "count": 20712
+      "count": 20716
     },
     {
       "_id": "VA",
-      "count": 16746
+      "count": 16748
     },
     {
       "_id": "NC",
-      "count": 15345
+      "count": 15353
     }
   ],
   "submission_channels": [
     {
       "_id": "Web",
-      "count": 457951
+      "count": 458085
     },
     {
       "_id": "Referral",
-      "count": 40688
+      "count": 40694
     },
     {
       "_id": "Phone",
-      "count": 28652
+      "count": 28654
     },
     {
       "_id": "Postal mail",
@@ -157,11 +157,11 @@
   "company_responses": [
     {
       "_id": "Closed with explanation",
-      "count": 359165
+      "count": 359180
     },
     {
       "_id": "Closed with monetary relief",
-      "count": 87326
+      "count": 87327
     },
     {
       "_id": "Closed with non-monetary relief",
@@ -173,7 +173,7 @@
     },
     {
       "_id": "In progress",
-      "count": 3976
+      "count": 4102
     },
     {
       "_id": "Closed with relief",
@@ -187,5 +187,1959 @@
       "_id": "Untimely response",
       "count": 578
     }
-  ]
+  ],
+  "top_subissues": [
+    {
+      "_id": "Credit card company isn't resolving a dispute about a purchase on your statement",
+      "count": 84160
+    },
+    {
+      "_id": "Card was charged for something you did not purchase with the card",
+      "count": 29244
+    },
+    {
+      "_id": "Problem with fees",
+      "count": 28182
+    },
+    {
+      "_id": "Problem during payment process",
+      "count": 26748
+    },
+    {
+      "_id": "Account status incorrect",
+      "count": 26731
+    },
+    {
+      "_id": "Was not notified of investigation status or results",
+      "count": 24866
+    },
+    {
+      "_id": "Other problem",
+      "count": 23660
+    },
+    {
+      "_id": "Company closed your account",
+      "count": 23452
+    },
+    {
+      "_id": "Card opened without my consent or knowledge",
+      "count": 22229
+    },
+    {
+      "_id": "Application denied",
+      "count": 13324
+    }
+  ],
+  "yearly_complaints": [
+    {
+      "_id": 2011,
+      "count": 1260
+    },
+    {
+      "_id": 2012,
+      "count": 15352
+    },
+    {
+      "_id": 2013,
+      "count": 13105
+    },
+    {
+      "_id": 2014,
+      "count": 13974
+    },
+    {
+      "_id": 2015,
+      "count": 17297
+    },
+    {
+      "_id": 2016,
+      "count": 21064
+    },
+    {
+      "_id": 2017,
+      "count": 21689
+    },
+    {
+      "_id": 2018,
+      "count": 22960
+    },
+    {
+      "_id": 2019,
+      "count": 23965
+    },
+    {
+      "_id": 2020,
+      "count": 28526
+    },
+    {
+      "_id": 2021,
+      "count": 27656
+    },
+    {
+      "_id": 2022,
+      "count": 36582
+    },
+    {
+      "_id": 2023,
+      "count": 54413
+    },
+    {
+      "_id": 2024,
+      "count": 75989
+    },
+    {
+      "_id": 2025,
+      "count": 89978
+    },
+    {
+      "_id": 2026,
+      "count": 78403
+    }
+  ],
+  "monthly_complaints": [
+    {
+      "_id": "2011-12",
+      "count": 1260
+    },
+    {
+      "_id": "2012-01",
+      "count": 1167
+    },
+    {
+      "_id": "2012-02",
+      "count": 1212
+    },
+    {
+      "_id": "2012-03",
+      "count": 1378
+    },
+    {
+      "_id": "2012-04",
+      "count": 1173
+    },
+    {
+      "_id": "2012-05",
+      "count": 1467
+    },
+    {
+      "_id": "2012-06",
+      "count": 1699
+    },
+    {
+      "_id": "2012-07",
+      "count": 1505
+    },
+    {
+      "_id": "2012-08",
+      "count": 1281
+    },
+    {
+      "_id": "2012-09",
+      "count": 994
+    },
+    {
+      "_id": "2012-10",
+      "count": 1358
+    },
+    {
+      "_id": "2012-11",
+      "count": 1086
+    },
+    {
+      "_id": "2012-12",
+      "count": 1032
+    },
+    {
+      "_id": "2013-01",
+      "count": 1162
+    },
+    {
+      "_id": "2013-02",
+      "count": 1142
+    },
+    {
+      "_id": "2013-03",
+      "count": 1280
+    },
+    {
+      "_id": "2013-04",
+      "count": 1216
+    },
+    {
+      "_id": "2013-05",
+      "count": 1072
+    },
+    {
+      "_id": "2013-06",
+      "count": 1022
+    },
+    {
+      "_id": "2013-07",
+      "count": 1036
+    },
+    {
+      "_id": "2013-08",
+      "count": 1076
+    },
+    {
+      "_id": "2013-09",
+      "count": 1085
+    },
+    {
+      "_id": "2013-10",
+      "count": 1062
+    },
+    {
+      "_id": "2013-11",
+      "count": 950
+    },
+    {
+      "_id": "2013-12",
+      "count": 1002
+    },
+    {
+      "_id": "2014-01",
+      "count": 1190
+    },
+    {
+      "_id": "2014-02",
+      "count": 1237
+    },
+    {
+      "_id": "2014-03",
+      "count": 1263
+    },
+    {
+      "_id": "2014-04",
+      "count": 1297
+    },
+    {
+      "_id": "2014-05",
+      "count": 1101
+    },
+    {
+      "_id": "2014-06",
+      "count": 1070
+    },
+    {
+      "_id": "2014-07",
+      "count": 1159
+    },
+    {
+      "_id": "2014-08",
+      "count": 1229
+    },
+    {
+      "_id": "2014-09",
+      "count": 1173
+    },
+    {
+      "_id": "2014-10",
+      "count": 1094
+    },
+    {
+      "_id": "2014-11",
+      "count": 1058
+    },
+    {
+      "_id": "2014-12",
+      "count": 1103
+    },
+    {
+      "_id": "2015-01",
+      "count": 1141
+    },
+    {
+      "_id": "2015-02",
+      "count": 1392
+    },
+    {
+      "_id": "2015-03",
+      "count": 1461
+    },
+    {
+      "_id": "2015-04",
+      "count": 1403
+    },
+    {
+      "_id": "2015-05",
+      "count": 1456
+    },
+    {
+      "_id": "2015-06",
+      "count": 1445
+    },
+    {
+      "_id": "2015-07",
+      "count": 1535
+    },
+    {
+      "_id": "2015-08",
+      "count": 1514
+    },
+    {
+      "_id": "2015-09",
+      "count": 1519
+    },
+    {
+      "_id": "2015-10",
+      "count": 1530
+    },
+    {
+      "_id": "2015-11",
+      "count": 1443
+    },
+    {
+      "_id": "2015-12",
+      "count": 1458
+    },
+    {
+      "_id": "2016-01",
+      "count": 1571
+    },
+    {
+      "_id": "2016-02",
+      "count": 1563
+    },
+    {
+      "_id": "2016-03",
+      "count": 1620
+    },
+    {
+      "_id": "2016-04",
+      "count": 1584
+    },
+    {
+      "_id": "2016-05",
+      "count": 1573
+    },
+    {
+      "_id": "2016-06",
+      "count": 1566
+    },
+    {
+      "_id": "2016-07",
+      "count": 1760
+    },
+    {
+      "_id": "2016-08",
+      "count": 2021
+    },
+    {
+      "_id": "2016-09",
+      "count": 2188
+    },
+    {
+      "_id": "2016-10",
+      "count": 2064
+    },
+    {
+      "_id": "2016-11",
+      "count": 1731
+    },
+    {
+      "_id": "2016-12",
+      "count": 1823
+    },
+    {
+      "_id": "2017-01",
+      "count": 1892
+    },
+    {
+      "_id": "2017-02",
+      "count": 1829
+    },
+    {
+      "_id": "2017-03",
+      "count": 2086
+    },
+    {
+      "_id": "2017-04",
+      "count": 1762
+    },
+    {
+      "_id": "2017-05",
+      "count": 1819
+    },
+    {
+      "_id": "2017-06",
+      "count": 1691
+    },
+    {
+      "_id": "2017-07",
+      "count": 1743
+    },
+    {
+      "_id": "2017-08",
+      "count": 1806
+    },
+    {
+      "_id": "2017-09",
+      "count": 1780
+    },
+    {
+      "_id": "2017-10",
+      "count": 1787
+    },
+    {
+      "_id": "2017-11",
+      "count": 1765
+    },
+    {
+      "_id": "2017-12",
+      "count": 1729
+    },
+    {
+      "_id": "2018-01",
+      "count": 2038
+    },
+    {
+      "_id": "2018-02",
+      "count": 1852
+    },
+    {
+      "_id": "2018-03",
+      "count": 2041
+    },
+    {
+      "_id": "2018-04",
+      "count": 2217
+    },
+    {
+      "_id": "2018-05",
+      "count": 2028
+    },
+    {
+      "_id": "2018-06",
+      "count": 1783
+    },
+    {
+      "_id": "2018-07",
+      "count": 1888
+    },
+    {
+      "_id": "2018-08",
+      "count": 2049
+    },
+    {
+      "_id": "2018-09",
+      "count": 1724
+    },
+    {
+      "_id": "2018-10",
+      "count": 1931
+    },
+    {
+      "_id": "2018-11",
+      "count": 1703
+    },
+    {
+      "_id": "2018-12",
+      "count": 1706
+    },
+    {
+      "_id": "2019-01",
+      "count": 1789
+    },
+    {
+      "_id": "2019-02",
+      "count": 1787
+    },
+    {
+      "_id": "2019-03",
+      "count": 2104
+    },
+    {
+      "_id": "2019-04",
+      "count": 1992
+    },
+    {
+      "_id": "2019-05",
+      "count": 2008
+    },
+    {
+      "_id": "2019-06",
+      "count": 2009
+    },
+    {
+      "_id": "2019-07",
+      "count": 2090
+    },
+    {
+      "_id": "2019-08",
+      "count": 2120
+    },
+    {
+      "_id": "2019-09",
+      "count": 1942
+    },
+    {
+      "_id": "2019-10",
+      "count": 2153
+    },
+    {
+      "_id": "2019-11",
+      "count": 2011
+    },
+    {
+      "_id": "2019-12",
+      "count": 1960
+    },
+    {
+      "_id": "2020-01",
+      "count": 2192
+    },
+    {
+      "_id": "2020-02",
+      "count": 2108
+    },
+    {
+      "_id": "2020-03",
+      "count": 2261
+    },
+    {
+      "_id": "2020-04",
+      "count": 2591
+    },
+    {
+      "_id": "2020-05",
+      "count": 2605
+    },
+    {
+      "_id": "2020-06",
+      "count": 2650
+    },
+    {
+      "_id": "2020-07",
+      "count": 2558
+    },
+    {
+      "_id": "2020-08",
+      "count": 2492
+    },
+    {
+      "_id": "2020-09",
+      "count": 2338
+    },
+    {
+      "_id": "2020-10",
+      "count": 2276
+    },
+    {
+      "_id": "2020-11",
+      "count": 2142
+    },
+    {
+      "_id": "2020-12",
+      "count": 2313
+    },
+    {
+      "_id": "2021-01",
+      "count": 2254
+    },
+    {
+      "_id": "2021-02",
+      "count": 2254
+    },
+    {
+      "_id": "2021-03",
+      "count": 2518
+    },
+    {
+      "_id": "2021-04",
+      "count": 2184
+    },
+    {
+      "_id": "2021-05",
+      "count": 2065
+    },
+    {
+      "_id": "2021-06",
+      "count": 2048
+    },
+    {
+      "_id": "2021-07",
+      "count": 2227
+    },
+    {
+      "_id": "2021-08",
+      "count": 2268
+    },
+    {
+      "_id": "2021-09",
+      "count": 2333
+    },
+    {
+      "_id": "2021-10",
+      "count": 2609
+    },
+    {
+      "_id": "2021-11",
+      "count": 2442
+    },
+    {
+      "_id": "2021-12",
+      "count": 2454
+    },
+    {
+      "_id": "2022-01",
+      "count": 2844
+    },
+    {
+      "_id": "2022-02",
+      "count": 2932
+    },
+    {
+      "_id": "2022-03",
+      "count": 3055
+    },
+    {
+      "_id": "2022-04",
+      "count": 2960
+    },
+    {
+      "_id": "2022-05",
+      "count": 2408
+    },
+    {
+      "_id": "2022-06",
+      "count": 2826
+    },
+    {
+      "_id": "2022-07",
+      "count": 3090
+    },
+    {
+      "_id": "2022-08",
+      "count": 3479
+    },
+    {
+      "_id": "2022-09",
+      "count": 3289
+    },
+    {
+      "_id": "2022-10",
+      "count": 3267
+    },
+    {
+      "_id": "2022-11",
+      "count": 3052
+    },
+    {
+      "_id": "2022-12",
+      "count": 3380
+    },
+    {
+      "_id": "2023-01",
+      "count": 3989
+    },
+    {
+      "_id": "2023-02",
+      "count": 3656
+    },
+    {
+      "_id": "2023-03",
+      "count": 4166
+    },
+    {
+      "_id": "2023-04",
+      "count": 3467
+    },
+    {
+      "_id": "2023-05",
+      "count": 3855
+    },
+    {
+      "_id": "2023-06",
+      "count": 4296
+    },
+    {
+      "_id": "2023-07",
+      "count": 4892
+    },
+    {
+      "_id": "2023-08",
+      "count": 5435
+    },
+    {
+      "_id": "2023-09",
+      "count": 4918
+    },
+    {
+      "_id": "2023-10",
+      "count": 5810
+    },
+    {
+      "_id": "2023-11",
+      "count": 5153
+    },
+    {
+      "_id": "2023-12",
+      "count": 4776
+    },
+    {
+      "_id": "2024-01",
+      "count": 5247
+    },
+    {
+      "_id": "2024-02",
+      "count": 5182
+    },
+    {
+      "_id": "2024-03",
+      "count": 5889
+    },
+    {
+      "_id": "2024-04",
+      "count": 6676
+    },
+    {
+      "_id": "2024-05",
+      "count": 6760
+    },
+    {
+      "_id": "2024-06",
+      "count": 5535
+    },
+    {
+      "_id": "2024-07",
+      "count": 6192
+    },
+    {
+      "_id": "2024-08",
+      "count": 7355
+    },
+    {
+      "_id": "2024-09",
+      "count": 7185
+    },
+    {
+      "_id": "2024-10",
+      "count": 7176
+    },
+    {
+      "_id": "2024-11",
+      "count": 6095
+    },
+    {
+      "_id": "2024-12",
+      "count": 6697
+    },
+    {
+      "_id": "2025-01",
+      "count": 9073
+    },
+    {
+      "_id": "2025-02",
+      "count": 6213
+    },
+    {
+      "_id": "2025-03",
+      "count": 6255
+    },
+    {
+      "_id": "2025-04",
+      "count": 6897
+    },
+    {
+      "_id": "2025-05",
+      "count": 7515
+    },
+    {
+      "_id": "2025-06",
+      "count": 7364
+    },
+    {
+      "_id": "2025-07",
+      "count": 8105
+    },
+    {
+      "_id": "2025-08",
+      "count": 7919
+    },
+    {
+      "_id": "2025-09",
+      "count": 8504
+    },
+    {
+      "_id": "2025-10",
+      "count": 7413
+    },
+    {
+      "_id": "2025-11",
+      "count": 6861
+    },
+    {
+      "_id": "2025-12",
+      "count": 7859
+    },
+    {
+      "_id": "2026-01",
+      "count": 9516
+    },
+    {
+      "_id": "2026-02",
+      "count": 7401
+    },
+    {
+      "_id": "2026-03",
+      "count": 8327
+    },
+    {
+      "_id": "2026-04",
+      "count": 8229
+    },
+    {
+      "_id": "2026-05",
+      "count": 7924
+    },
+    {
+      "_id": "2026-06",
+      "count": 7468
+    },
+    {
+      "_id": "2026-07",
+      "count": 8124
+    },
+    {
+      "_id": "2026-08",
+      "count": 8387
+    },
+    {
+      "_id": "2026-09",
+      "count": 8572
+    },
+    {
+      "_id": "2026-10",
+      "count": 4175
+    },
+    {
+      "_id": "2026-11",
+      "count": 280
+    }
+  ],
+  "yearly_submission_channels": [
+    {
+      "_id": {
+        "year": 2011,
+        "channel": "Email"
+      },
+      "count": 3
+    },
+    {
+      "_id": {
+        "year": 2011,
+        "channel": "Fax"
+      },
+      "count": 6
+    },
+    {
+      "_id": {
+        "year": 2011,
+        "channel": "Phone"
+      },
+      "count": 76
+    },
+    {
+      "_id": {
+        "year": 2011,
+        "channel": "Postal mail"
+      },
+      "count": 28
+    },
+    {
+      "_id": {
+        "year": 2011,
+        "channel": "Referral"
+      },
+      "count": 557
+    },
+    {
+      "_id": {
+        "year": 2011,
+        "channel": "Web"
+      },
+      "count": 590
+    },
+    {
+      "_id": {
+        "year": 2012,
+        "channel": "Email"
+      },
+      "count": 20
+    },
+    {
+      "_id": {
+        "year": 2012,
+        "channel": "Fax"
+      },
+      "count": 130
+    },
+    {
+      "_id": {
+        "year": 2012,
+        "channel": "Phone"
+      },
+      "count": 1358
+    },
+    {
+      "_id": {
+        "year": 2012,
+        "channel": "Postal mail"
+      },
+      "count": 795
+    },
+    {
+      "_id": {
+        "year": 2012,
+        "channel": "Referral"
+      },
+      "count": 4357
+    },
+    {
+      "_id": {
+        "year": 2012,
+        "channel": "Web"
+      },
+      "count": 8692
+    },
+    {
+      "_id": {
+        "year": 2013,
+        "channel": "Email"
+      },
+      "count": 15
+    },
+    {
+      "_id": {
+        "year": 2013,
+        "channel": "Fax"
+      },
+      "count": 198
+    },
+    {
+      "_id": {
+        "year": 2013,
+        "channel": "Phone"
+      },
+      "count": 1230
+    },
+    {
+      "_id": {
+        "year": 2013,
+        "channel": "Postal mail"
+      },
+      "count": 1157
+    },
+    {
+      "_id": {
+        "year": 2013,
+        "channel": "Referral"
+      },
+      "count": 2466
+    },
+    {
+      "_id": {
+        "year": 2013,
+        "channel": "Web"
+      },
+      "count": 8039
+    },
+    {
+      "_id": {
+        "year": 2014,
+        "channel": "Email"
+      },
+      "count": 1
+    },
+    {
+      "_id": {
+        "year": 2014,
+        "channel": "Fax"
+      },
+      "count": 135
+    },
+    {
+      "_id": {
+        "year": 2014,
+        "channel": "Phone"
+      },
+      "count": 1099
+    },
+    {
+      "_id": {
+        "year": 2014,
+        "channel": "Postal mail"
+      },
+      "count": 947
+    },
+    {
+      "_id": {
+        "year": 2014,
+        "channel": "Referral"
+      },
+      "count": 2194
+    },
+    {
+      "_id": {
+        "year": 2014,
+        "channel": "Web"
+      },
+      "count": 9598
+    },
+    {
+      "_id": {
+        "year": 2015,
+        "channel": "Email"
+      },
+      "count": 2
+    },
+    {
+      "_id": {
+        "year": 2015,
+        "channel": "Fax"
+      },
+      "count": 155
+    },
+    {
+      "_id": {
+        "year": 2015,
+        "channel": "Phone"
+      },
+      "count": 1122
+    },
+    {
+      "_id": {
+        "year": 2015,
+        "channel": "Postal mail"
+      },
+      "count": 938
+    },
+    {
+      "_id": {
+        "year": 2015,
+        "channel": "Referral"
+      },
+      "count": 2000
+    },
+    {
+      "_id": {
+        "year": 2015,
+        "channel": "Web"
+      },
+      "count": 13080
+    },
+    {
+      "_id": {
+        "year": 2016,
+        "channel": "Email"
+      },
+      "count": 2
+    },
+    {
+      "_id": {
+        "year": 2016,
+        "channel": "Fax"
+      },
+      "count": 198
+    },
+    {
+      "_id": {
+        "year": 2016,
+        "channel": "Phone"
+      },
+      "count": 1368
+    },
+    {
+      "_id": {
+        "year": 2016,
+        "channel": "Postal mail"
+      },
+      "count": 1090
+    },
+    {
+      "_id": {
+        "year": 2016,
+        "channel": "Referral"
+      },
+      "count": 2345
+    },
+    {
+      "_id": {
+        "year": 2016,
+        "channel": "Web"
+      },
+      "count": 16061
+    },
+    {
+      "_id": {
+        "year": 2017,
+        "channel": "Fax"
+      },
+      "count": 263
+    },
+    {
+      "_id": {
+        "year": 2017,
+        "channel": "Phone"
+      },
+      "count": 1212
+    },
+    {
+      "_id": {
+        "year": 2017,
+        "channel": "Postal mail"
+      },
+      "count": 1168
+    },
+    {
+      "_id": {
+        "year": 2017,
+        "channel": "Referral"
+      },
+      "count": 2455
+    },
+    {
+      "_id": {
+        "year": 2017,
+        "channel": "Web"
+      },
+      "count": 16591
+    },
+    {
+      "_id": {
+        "year": 2018,
+        "channel": "Email"
+      },
+      "count": 3
+    },
+    {
+      "_id": {
+        "year": 2018,
+        "channel": "Fax"
+      },
+      "count": 212
+    },
+    {
+      "_id": {
+        "year": 2018,
+        "channel": "Phone"
+      },
+      "count": 1473
+    },
+    {
+      "_id": {
+        "year": 2018,
+        "channel": "Postal mail"
+      },
+      "count": 1147
+    },
+    {
+      "_id": {
+        "year": 2018,
+        "channel": "Referral"
+      },
+      "count": 3017
+    },
+    {
+      "_id": {
+        "year": 2018,
+        "channel": "Web"
+      },
+      "count": 17108
+    },
+    {
+      "_id": {
+        "year": 2019,
+        "channel": "Email"
+      },
+      "count": 5
+    },
+    {
+      "_id": {
+        "year": 2019,
+        "channel": "Fax"
+      },
+      "count": 97
+    },
+    {
+      "_id": {
+        "year": 2019,
+        "channel": "Phone"
+      },
+      "count": 2299
+    },
+    {
+      "_id": {
+        "year": 2019,
+        "channel": "Postal mail"
+      },
+      "count": 967
+    },
+    {
+      "_id": {
+        "year": 2019,
+        "channel": "Referral"
+      },
+      "count": 2953
+    },
+    {
+      "_id": {
+        "year": 2019,
+        "channel": "Web"
+      },
+      "count": 17644
+    },
+    {
+      "_id": {
+        "year": 2020,
+        "channel": "Email"
+      },
+      "count": 2
+    },
+    {
+      "_id": {
+        "year": 2020,
+        "channel": "Fax"
+      },
+      "count": 190
+    },
+    {
+      "_id": {
+        "year": 2020,
+        "channel": "Phone"
+      },
+      "count": 2454
+    },
+    {
+      "_id": {
+        "year": 2020,
+        "channel": "Postal mail"
+      },
+      "count": 1041
+    },
+    {
+      "_id": {
+        "year": 2020,
+        "channel": "Referral"
+      },
+      "count": 2977
+    },
+    {
+      "_id": {
+        "year": 2020,
+        "channel": "Web"
+      },
+      "count": 21862
+    },
+    {
+      "_id": {
+        "year": 2021,
+        "channel": "Fax"
+      },
+      "count": 34
+    },
+    {
+      "_id": {
+        "year": 2021,
+        "channel": "Phone"
+      },
+      "count": 2123
+    },
+    {
+      "_id": {
+        "year": 2021,
+        "channel": "Postal mail"
+      },
+      "count": 381
+    },
+    {
+      "_id": {
+        "year": 2021,
+        "channel": "Referral"
+      },
+      "count": 2595
+    },
+    {
+      "_id": {
+        "year": 2021,
+        "channel": "Web"
+      },
+      "count": 22523
+    },
+    {
+      "_id": {
+        "year": 2022,
+        "channel": "Phone"
+      },
+      "count": 2735
+    },
+    {
+      "_id": {
+        "year": 2022,
+        "channel": "Postal mail"
+      },
+      "count": 453
+    },
+    {
+      "_id": {
+        "year": 2022,
+        "channel": "Referral"
+      },
+      "count": 2719
+    },
+    {
+      "_id": {
+        "year": 2022,
+        "channel": "Web"
+      },
+      "count": 30675
+    },
+    {
+      "_id": {
+        "year": 2023,
+        "channel": "Phone"
+      },
+      "count": 2979
+    },
+    {
+      "_id": {
+        "year": 2023,
+        "channel": "Postal mail"
+      },
+      "count": 589
+    },
+    {
+      "_id": {
+        "year": 2023,
+        "channel": "Referral"
+      },
+      "count": 1267
+    },
+    {
+      "_id": {
+        "year": 2023,
+        "channel": "Web"
+      },
+      "count": 49578
+    },
+    {
+      "_id": {
+        "year": 2024,
+        "channel": "Phone"
+      },
+      "count": 2968
+    },
+    {
+      "_id": {
+        "year": 2024,
+        "channel": "Postal mail"
+      },
+      "count": 692
+    },
+    {
+      "_id": {
+        "year": 2024,
+        "channel": "Referral"
+      },
+      "count": 2477
+    },
+    {
+      "_id": {
+        "year": 2024,
+        "channel": "Web"
+      },
+      "count": 69852
+    },
+    {
+      "_id": {
+        "year": 2025,
+        "channel": "Phone"
+      },
+      "count": 2096
+    },
+    {
+      "_id": {
+        "year": 2025,
+        "channel": "Postal mail"
+      },
+      "count": 855
+    },
+    {
+      "_id": {
+        "year": 2025,
+        "channel": "Referral"
+      },
+      "count": 3125
+    },
+    {
+      "_id": {
+        "year": 2025,
+        "channel": "Web"
+      },
+      "count": 83902
+    },
+    {
+      "_id": {
+        "year": 2026,
+        "channel": "Phone"
+      },
+      "count": 2062
+    },
+    {
+      "_id": {
+        "year": 2026,
+        "channel": "Postal mail"
+      },
+      "count": 861
+    },
+    {
+      "_id": {
+        "year": 2026,
+        "channel": "Referral"
+      },
+      "count": 3190
+    },
+    {
+      "_id": {
+        "year": 2026,
+        "channel": "Web"
+      },
+      "count": 72290
+    }
+  ],
+  "yearly_company_responses": [
+    {
+      "_id": {
+        "year": 2011,
+        "response": "Closed"
+      },
+      "count": 5
+    },
+    {
+      "_id": {
+        "year": 2011,
+        "response": "Closed with explanation"
+      },
+      "count": 9
+    },
+    {
+      "_id": {
+        "year": 2011,
+        "response": "Closed with monetary relief"
+      },
+      "count": 1
+    },
+    {
+      "_id": {
+        "year": 2011,
+        "response": "Closed with non-monetary relief"
+      },
+      "count": 1
+    },
+    {
+      "_id": {
+        "year": 2011,
+        "response": "Closed with relief"
+      },
+      "count": 499
+    },
+    {
+      "_id": {
+        "year": 2011,
+        "response": "Closed without relief"
+      },
+      "count": 733
+    },
+    {
+      "_id": {
+        "year": 2011,
+        "response": "Untimely response"
+      },
+      "count": 12
+    },
+    {
+      "_id": {
+        "year": 2012,
+        "response": "Closed"
+      },
+      "count": 182
+    },
+    {
+      "_id": {
+        "year": 2012,
+        "response": "Closed with explanation"
+      },
+      "count": 5529
+    },
+    {
+      "_id": {
+        "year": 2012,
+        "response": "Closed with monetary relief"
+      },
+      "count": 2722
+    },
+    {
+      "_id": {
+        "year": 2012,
+        "response": "Closed with non-monetary relief"
+      },
+      "count": 1304
+    },
+    {
+      "_id": {
+        "year": 2012,
+        "response": "Closed with relief"
+      },
+      "count": 2029
+    },
+    {
+      "_id": {
+        "year": 2012,
+        "response": "Closed without relief"
+      },
+      "count": 3575
+    },
+    {
+      "_id": {
+        "year": 2012,
+        "response": "Untimely response"
+      },
+      "count": 11
+    },
+    {
+      "_id": {
+        "year": 2013,
+        "response": "Closed"
+      },
+      "count": 159
+    },
+    {
+      "_id": {
+        "year": 2013,
+        "response": "Closed with explanation"
+      },
+      "count": 8201
+    },
+    {
+      "_id": {
+        "year": 2013,
+        "response": "Closed with monetary relief"
+      },
+      "count": 3213
+    },
+    {
+      "_id": {
+        "year": 2013,
+        "response": "Closed with non-monetary relief"
+      },
+      "count": 1532
+    },
+    {
+      "_id": {
+        "year": 2014,
+        "response": "Closed"
+      },
+      "count": 70
+    },
+    {
+      "_id": {
+        "year": 2014,
+        "response": "Closed with explanation"
+      },
+      "count": 9227
+    },
+    {
+      "_id": {
+        "year": 2014,
+        "response": "Closed with monetary relief"
+      },
+      "count": 3217
+    },
+    {
+      "_id": {
+        "year": 2014,
+        "response": "Closed with non-monetary relief"
+      },
+      "count": 1460
+    },
+    {
+      "_id": {
+        "year": 2015,
+        "response": "Closed"
+      },
+      "count": 95
+    },
+    {
+      "_id": {
+        "year": 2015,
+        "response": "Closed with explanation"
+      },
+      "count": 11678
+    },
+    {
+      "_id": {
+        "year": 2015,
+        "response": "Closed with monetary relief"
+      },
+      "count": 3467
+    },
+    {
+      "_id": {
+        "year": 2015,
+        "response": "Closed with non-monetary relief"
+      },
+      "count": 2054
+    },
+    {
+      "_id": {
+        "year": 2015,
+        "response": "Untimely response"
+      },
+      "count": 3
+    },
+    {
+      "_id": {
+        "year": 2016,
+        "response": "Closed"
+      },
+      "count": 134
+    },
+    {
+      "_id": {
+        "year": 2016,
+        "response": "Closed with explanation"
+      },
+      "count": 14139
+    },
+    {
+      "_id": {
+        "year": 2016,
+        "response": "Closed with monetary relief"
+      },
+      "count": 4425
+    },
+    {
+      "_id": {
+        "year": 2016,
+        "response": "Closed with non-monetary relief"
+      },
+      "count": 2331
+    },
+    {
+      "_id": {
+        "year": 2016,
+        "response": "Untimely response"
+      },
+      "count": 35
+    },
+    {
+      "_id": {
+        "year": 2017,
+        "response": "Closed"
+      },
+      "count": 49
+    },
+    {
+      "_id": {
+        "year": 2017,
+        "response": "Closed with explanation"
+      },
+      "count": 15481
+    },
+    {
+      "_id": {
+        "year": 2017,
+        "response": "Closed with monetary relief"
+      },
+      "count": 3820
+    },
+    {
+      "_id": {
+        "year": 2017,
+        "response": "Closed with non-monetary relief"
+      },
+      "count": 2309
+    },
+    {
+      "_id": {
+        "year": 2017,
+        "response": "Untimely response"
+      },
+      "count": 30
+    },
+    {
+      "_id": {
+        "year": 2018,
+        "response": "Closed with explanation"
+      },
+      "count": 16297
+    },
+    {
+      "_id": {
+        "year": 2018,
+        "response": "Closed with monetary relief"
+      },
+      "count": 3980
+    },
+    {
+      "_id": {
+        "year": 2018,
+        "response": "Closed with non-monetary relief"
+      },
+      "count": 2657
+    },
+    {
+      "_id": {
+        "year": 2018,
+        "response": "Untimely response"
+      },
+      "count": 26
+    },
+    {
+      "_id": {
+        "year": 2019,
+        "response": "Closed with explanation"
+      },
+      "count": 17423
+    },
+    {
+      "_id": {
+        "year": 2019,
+        "response": "Closed with monetary relief"
+      },
+      "count": 4071
+    },
+    {
+      "_id": {
+        "year": 2019,
+        "response": "Closed with non-monetary relief"
+      },
+      "count": 2458
+    },
+    {
+      "_id": {
+        "year": 2019,
+        "response": "Untimely response"
+      },
+      "count": 13
+    },
+    {
+      "_id": {
+        "year": 2020,
+        "response": "Closed with explanation"
+      },
+      "count": 20660
+    },
+    {
+      "_id": {
+        "year": 2020,
+        "response": "Closed with monetary relief"
+      },
+      "count": 5066
+    },
+    {
+      "_id": {
+        "year": 2020,
+        "response": "Closed with non-monetary relief"
+      },
+      "count": 2781
+    },
+    {
+      "_id": {
+        "year": 2020,
+        "response": "Untimely response"
+      },
+      "count": 19
+    },
+    {
+      "_id": {
+        "year": 2021,
+        "response": "Closed with explanation"
+      },
+      "count": 20135
+    },
+    {
+      "_id": {
+        "year": 2021,
+        "response": "Closed with monetary relief"
+      },
+      "count": 4605
+    },
+    {
+      "_id": {
+        "year": 2021,
+        "response": "Closed with non-monetary relief"
+      },
+      "count": 2905
+    },
+    {
+      "_id": {
+        "year": 2021,
+        "response": "Untimely response"
+      },
+      "count": 11
+    },
+    {
+      "_id": {
+        "year": 2022,
+        "response": "Closed with explanation"
+      },
+      "count": 24920
+    },
+    {
+      "_id": {
+        "year": 2022,
+        "response": "Closed with monetary relief"
+      },
+      "count": 6887
+    },
+    {
+      "_id": {
+        "year": 2022,
+        "response": "Closed with non-monetary relief"
+      },
+      "count": 4765
+    },
+    {
+      "_id": {
+        "year": 2022,
+        "response": "Untimely response"
+      },
+      "count": 10
+    },
+    {
+      "_id": {
+        "year": 2023,
+        "response": "Closed with explanation"
+      },
+      "count": 34555
+    },
+    {
+      "_id": {
+        "year": 2023,
+        "response": "Closed with monetary relief"
+      },
+      "count": 8381
+    },
+    {
+      "_id": {
+        "year": 2023,
+        "response": "Closed with non-monetary relief"
+      },
+      "count": 11467
+    },
+    {
+      "_id": {
+        "year": 2023,
+        "response": "Untimely response"
+      },
+      "count": 10
+    },
+    {
+      "_id": {
+        "year": 2024,
+        "response": "Closed with explanation"
+      },
+      "count": 46317
+    },
+    {
+      "_id": {
+        "year": 2024,
+        "response": "Closed with monetary relief"
+      },
+      "count": 10067
+    },
+    {
+      "_id": {
+        "year": 2024,
+        "response": "Closed with non-monetary relief"
+      },
+      "count": 19580
+    },
+    {
+      "_id": {
+        "year": 2024,
+        "response": "Untimely response"
+      },
+      "count": 25
+    },
+    {
+      "_id": {
+        "year": 2025,
+        "response": "Closed with explanation"
+      },
+      "count": 60020
+    },
+    {
+      "_id": {
+        "year": 2025,
+        "response": "Closed with monetary relief"
+      },
+      "count": 11385
+    },
+    {
+      "_id": {
+        "year": 2025,
+        "response": "Closed with non-monetary relief"
+      },
+      "count": 18506
+    },
+    {
+      "_id": {
+        "year": 2025,
+        "response": "In progress"
+      },
+      "count": 1
+    },
+    {
+      "_id": {
+        "year": 2025,
+        "response": "Untimely response"
+      },
+      "count": 66
+    },
+    {
+      "_id": {
+        "year": 2026,
+        "response": "Closed with explanation"
+      },
+      "count": 54589
+    },
+    {
+      "_id": {
+        "year": 2026,
+        "response": "Closed with monetary relief"
+      },
+      "count": 12020
+    },
+    {
+      "_id": {
+        "year": 2026,
+        "response": "Closed with non-monetary relief"
+      },
+      "count": 7386
+    },
+    {
+      "_id": {
+        "year": 2026,
+        "response": "In progress"
+      },
+      "count": 4101
+    },
+    {
+      "_id": {
+        "year": 2026,
+        "response": "Untimely response"
+      },
+      "count": 307
+    }
+  ],
+  "response_timeliness": {
+    "yes": 538135,
+    "no": 4078,
+    "valid": 542213,
+    "unknown": 0,
+    "percentage": 99.25
+  }
 }

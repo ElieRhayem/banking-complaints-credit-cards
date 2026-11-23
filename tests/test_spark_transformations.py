@@ -26,6 +26,11 @@ def load_processing_module():
         )
 
     module = importlib.util.module_from_spec(spec)
+    import sys
+    sys.path.insert(
+        0,
+        str(Path(__file__).resolve().parents[1] / "processing"),
+    )
     spec.loader.exec_module(module)
 
     return module

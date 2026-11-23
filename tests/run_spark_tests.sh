@@ -18,11 +18,18 @@ fi
 
 export PYTHONPATH="$SPARK_HOME/python:$PY4J_ZIP:${PYTHONPATH:-}"
 
-echo "=== RUNNING SPARK UNIT TESTS ==="
+echo "=== RUNNING SPARK TRANSFORMATION TESTS ==="
 
 python3 -m unittest discover \
     -s tests \
     -p "test_spark_transformations.py" \
+    -v
+
+echo "=== RUNNING PRODUCTION QUALITY GATE TESTS ==="
+
+python3 -m unittest discover \
+    -s tests \
+    -p "test_production_quality_gate.py" \
     -v
 
 echo "SPARK_TESTS_SUCCESS"

@@ -1,0 +1,191 @@
+{
+  "generated_at_utc": "2026-11-17T13:44:31.462232+00:00",
+  "database": "credit_cards_complaints",
+  "total_complaints": 542071,
+  "top_companies": [
+    {
+      "_id": "CAPITAL ONE FINANCIAL CORPORATION",
+      "count": 70366
+    },
+    {
+      "_id": "CITIBANK, N.A.",
+      "count": 68893
+    },
+    {
+      "_id": "JPMORGAN CHASE & CO.",
+      "count": 47670
+    },
+    {
+      "_id": "SYNCHRONY FINANCIAL",
+      "count": 45881
+    },
+    {
+      "_id": "BANK OF AMERICA, NATIONAL ASSOCIATION",
+      "count": 36935
+    },
+    {
+      "_id": "AMERICAN EXPRESS COMPANY",
+      "count": 33396
+    },
+    {
+      "_id": "Bread Financial Holdings, Inc.",
+      "count": 21327
+    },
+    {
+      "_id": "EQUIFAX, INC.",
+      "count": 20605
+    },
+    {
+      "_id": "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
+      "count": 19593
+    },
+    {
+      "_id": "WELLS FARGO & COMPANY",
+      "count": 19383
+    }
+  ],
+  "top_issues": [
+    {
+      "_id": "Problem with a purchase shown on your statement",
+      "count": 116527
+    },
+    {
+      "_id": "Getting a credit card",
+      "count": 55919
+    },
+    {
+      "_id": "Other features, terms, or problems",
+      "count": 49544
+    },
+    {
+      "_id": "Fees or interest",
+      "count": 44468
+    },
+    {
+      "_id": "Incorrect information on your report",
+      "count": 40458
+    },
+    {
+      "_id": "Problem when making payments",
+      "count": 31728
+    },
+    {
+      "_id": "Closing your account",
+      "count": 30815
+    },
+    {
+      "_id": "Problem with a company's investigation into an existing problem",
+      "count": 26800
+    },
+    {
+      "_id": "Advertising and marketing, including promotional offers",
+      "count": 19927
+    },
+    {
+      "_id": "Trouble using your card",
+      "count": 16973
+    }
+  ],
+  "top_states": [
+    {
+      "_id": "CA",
+      "count": 74569
+    },
+    {
+      "_id": "FL",
+      "count": 51055
+    },
+    {
+      "_id": "TX",
+      "count": 51016
+    },
+    {
+      "_id": "NY",
+      "count": 44881
+    },
+    {
+      "_id": "IL",
+      "count": 23854
+    },
+    {
+      "_id": "GA",
+      "count": 21307
+    },
+    {
+      "_id": "NJ",
+      "count": 21056
+    },
+    {
+      "_id": "PA",
+      "count": 20712
+    },
+    {
+      "_id": "VA",
+      "count": 16746
+    },
+    {
+      "_id": "NC",
+      "count": 15345
+    }
+  ],
+  "submission_channels": [
+    {
+      "_id": "Web",
+      "count": 457951
+    },
+    {
+      "_id": "Referral",
+      "count": 40688
+    },
+    {
+      "_id": "Phone",
+      "count": 28652
+    },
+    {
+      "_id": "Postal mail",
+      "count": 13109
+    },
+    {
+      "_id": "Fax",
+      "count": 1618
+    },
+    {
+      "_id": "Email",
+      "count": 53
+    }
+  ],
+  "company_responses": [
+    {
+      "_id": "Closed with explanation",
+      "count": 359165
+    },
+    {
+      "_id": "Closed with monetary relief",
+      "count": 87326
+    },
+    {
+      "_id": "Closed with non-monetary relief",
+      "count": 83496
+    },
+    {
+      "_id": "Closed without relief",
+      "count": 4308
+    },
+    {
+      "_id": "In progress",
+      "count": 3976
+    },
+    {
+      "_id": "Closed with relief",
+      "count": 2528
+    },
+    {
+      "_id": "Closed",
+      "count": 694
+    },
+    {
+      "_id": "Untimely response",
+      "count": 578
+    }
+  ]
+}

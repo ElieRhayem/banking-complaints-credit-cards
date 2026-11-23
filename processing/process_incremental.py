@@ -6,6 +6,10 @@ from pathlib import Path
 from pyspark.sql import SparkSession, Window
 from pyspark.sql import functions as F
 from pyspark.sql import types as T
+from quality_checks import (
+    add_rejection_reason,
+    add_state_quality_flag,
+)
 
 ROOT = Path("/workspace")
 TARGET_DATE = os.getenv("INCREMENTAL_DATE", "2026-11-13")
@@ -245,26 +249,9 @@ def main():
             F.current_date(), rules["max_future_days"]
         )
 
-        valid_id = F.col("complaint_id_clean").rlike(r"^[0-9]+$")
-
-        valid_date = (
-            F.col("received_date").isNotNull()
-            & (F.col("received_date") <= max_date)
-            & (
-                F.col("received_date")
-                >= F.lit("2011-01-01").cast("date")
-            )
-        )
-
-        candidates = candidates.withColumn(
-            "rejection_reason",
-            F.when(
-                ~valid_id | F.col("complaint_id_clean").isNull(),
-                F.lit("invalid_complaint_id")
-            ).when(
-                ~valid_date,
-                F.lit("invalid_received_date")
-            )
+        candidates = add_rejection_reason(
+            candidates,
+            max_future_days=rules["max_future_days"],
         )
 
         candidate_count = candidates.count()
@@ -278,6 +265,8 @@ def main():
         valid = candidates.filter(
             F.col("rejection_reason").isNull()
         )
+
+        valid = add_state_quality_flag(valid)
 
         source_hash = F.sha2(
             F.to_json(F.struct(*[F.col(c) for c in FIELDS])),

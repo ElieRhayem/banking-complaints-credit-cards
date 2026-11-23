@@ -1,4 +1,3 @@
-
 import json
 import os
 from datetime import datetime, timezone
@@ -8,7 +7,10 @@ from pyspark import StorageLevel
 from pyspark.sql import SparkSession, Window
 from pyspark.sql import functions as F
 from pyspark.sql import types as T
-
+from quality_checks import (
+    add_rejection_reason,
+    add_state_quality_flag,
+)
 
 ROOT = Path("/workspace")
 
@@ -193,32 +195,9 @@ def main():
             today, rules["max_future_days"]
         )
 
-        valid_id = (
-            F.col("complaint_id_clean").rlike(
-                r"^[0-9]+$"
-            )
-        )
-
-        valid_received = (
-            F.col("received_date").isNotNull()
-            & (F.col("received_date") <= max_date)
-            & (
-                F.col("received_date")
-                >= F.lit("2011-01-01").cast("date")
-            )
-        )
-
-        candidates = candidates.withColumn(
-            "rejection_reason",
-            F.when(
-                ~valid_id | F.col(
-                    "complaint_id_clean"
-                ).isNull(),
-                F.lit("invalid_complaint_id")
-            ).when(
-                ~valid_received,
-                F.lit("invalid_received_date")
-            )
+        candidates = add_rejection_reason(
+            candidates,
+            max_future_days=rules["max_future_days"],
         )
 
         candidates = candidates.persist(
@@ -230,12 +209,14 @@ def main():
         rejected = candidates.filter(
             F.col("rejection_reason").isNotNull()
         )
-
+        
         rejected_count = rejected.count()
 
         valid = candidates.filter(
             F.col("rejection_reason").isNull()
         )
+
+        valid = add_state_quality_flag(valid)
 
         # A deterministic tie-breaker:
         # latest valid receipt date, latest sent date,
