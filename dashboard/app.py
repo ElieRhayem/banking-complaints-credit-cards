@@ -6,7 +6,6 @@ from pathlib import Path
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-from pymongo import ASCENDING, DESCENDING
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "database"))
@@ -33,9 +32,6 @@ st.markdown("""
 }
 </style>
 """, unsafe_allow_html=True)
-
-PAGE_SIZE = 25
-MAX_EXPORT = 10000
 
 STATE_NAMES = {
     "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona",
@@ -422,81 +418,6 @@ def field_completeness_statistics(query):
     return rows
 
 
-@st.cache_data(ttl=300, show_spinner=False)
-def fetch_complaints(query, page):
-    projection = {
-        "_id": 0,
-        "received_date": 1,
-        "company": 1,
-        "product": 1,
-        "issue": 1,
-        "sub_issue": 1,
-        "state": 1,
-        "submitted_via": 1,
-        "company_response_to_consumer": 1,
-        "timely_response_normalized": 1,
-    }
-
-    return list(
-        complaints_collection()
-        .find(query, projection)
-        .sort([
-            ("received_date", DESCENDING),
-            ("_id", ASCENDING),
-        ])
-        .skip((page - 1) * PAGE_SIZE)
-        .limit(PAGE_SIZE)
-    )
-
-
-
-@st.cache_data(ttl=300, show_spinner=False)
-def export_complaints(query):
-    projection = {
-        "_id": 0,
-        "complaint_id": 1,
-        "received_date": 1,
-        "company": 1,
-        "product": 1,
-        "sub_product": 1,
-        "issue": 1,
-        "sub_issue": 1,
-        "state": 1,
-        "submitted_via": 1,
-        "company_response_to_consumer": 1,
-        "timely_response_normalized": 1,
-        "receipt_to_company_days": 1,
-    }
-
-    rows = list(
-        complaints_collection()
-        .find(query, projection)
-        .sort([
-            ("received_date", DESCENDING),
-            ("_id", ASCENDING),
-        ])
-        .limit(MAX_EXPORT)
-    )
-
-    columns = list(projection.keys())
-
-    if not rows:
-        return pd.DataFrame(columns=columns).to_csv(
-            index=False
-        ).encode("utf-8-sig")
-
-    df = pd.DataFrame(rows)
-    df = df.reindex(columns=columns)
-
-    if "received_date" in df.columns:
-        df["received_date"] = pd.to_datetime(
-            df["received_date"],
-            errors="coerce",
-            utc=True,
-        ).dt.strftime("%Y-%m-%d")
-
-    return df.to_csv(index=False).encode("utf-8-sig")
-
 def calculate_timely_percentage(rows):
     counts = {
         str(row["_id"]).strip().lower(): row["complaint_count"]
@@ -775,13 +696,12 @@ def main():
         st.cache_data.clear()
         st.rerun()
 
-    tab_overview, tab_trends, tab_entities, tab_geography, tab_responses, tab_explorer = st.tabs([
+    tab_overview, tab_trends, tab_entities, tab_geography, tab_responses = st.tabs([
         "Overview",
         "Monthly Trends",
         "Issues & Companies",
         "Geography",
         "Responses & Channels",
-        "Complaint Explorer",
     ])
 
     with tab_overview:
@@ -1275,95 +1195,6 @@ def main():
             "This is not the company's resolution time."
         )
 
-
-    # Reset explorer pagination whenever the active filters change.
-    filter_signature = (
-        start_date.isoformat(),
-        end_date.isoformat(),
-        company,
-        state,
-        issue,
-        channel,
-    )
-
-    if st.session_state.get("explorer_filter_signature") != filter_signature:
-        st.session_state["explorer_filter_signature"] = filter_signature
-        st.session_state["explorer_page"] = 1
-
-    with tab_explorer:
-        st.subheader("Complaint Explorer")
-        st.caption(
-            "Browse filtered records. Results are ordered by "
-            "received date, newest first."
-        )
-
-        if filtered_total == 0:
-            st.info("No complaints match the filters.")
-        else:
-            pages = (filtered_total + PAGE_SIZE - 1) // PAGE_SIZE
-
-            # Ensure the selected page is within the current range.
-            if st.session_state.get("explorer_page", 1) > pages:
-                st.session_state["explorer_page"] = 1
-
-            page = st.number_input(
-                "Page",
-                min_value=1,
-                max_value=pages,
-                step=1,
-                key="explorer_page",
-            )
-
-            rows = fetch_complaints(query, page)
-
-            st.dataframe(
-                pd.DataFrame(rows),
-                width="stretch",
-                hide_index=True,
-            )
-
-            st.caption(
-                f"Page {page:,} of {pages:,} | "
-                f"{PAGE_SIZE} records per page"
-            )
-
-            
-            st.divider()
-            st.subheader("CSV Export")
-
-            export_count = min(filtered_total, MAX_EXPORT)
-
-            st.caption(
-                f"Export up to {export_count:,} complaints "
-                f"matching the currently selected filters."
-            )
-
-            if filtered_total > MAX_EXPORT:
-                st.warning(
-                    f"The current selection contains "
-                    f"{filtered_total:,} complaints. "
-                    f"Only the first {MAX_EXPORT:,} records "
-                    f"will be exported, ordered by received "
-                    f"date (newest first)."
-                )
-
-            prepare_export = st.checkbox(
-                "Prepare CSV export",
-                value=False,
-                key="prepare_csv_export",
-            )
-
-            if prepare_export:
-                with st.spinner("Preparing CSV file..."):
-                    csv_data = export_complaints(query)
-
-                st.download_button(
-                    "Download filtered complaints (CSV)",
-                    data=csv_data,
-                    file_name="credit_card_complaints_filtered.csv",
-                    mime="text/csv",
-                    on_click="ignore",
-                )
 
     st.divider()
     st.caption(

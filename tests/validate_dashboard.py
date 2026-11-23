@@ -206,24 +206,12 @@ def main():
         assert 0 < state_count <= total
         print("State filter query: PASS")
 
-        recent = list(
-            complaints.find(
-                {},
-                {"_id": 0, "complaint_id": 1, "received_date": 1}
-            )
-            .sort("received_date", -1)
-            .limit(25)
-        )
-
-        assert len(recent) > 0
-        print("Complaint explorer query: PASS")
         results["extended_metrics"] = validate_extended_metrics(
             complaints, total
         )
         results["required_fields_passed"] = True
         results["company_filter_passed"] = True
         results["state_filter_passed"] = True
-        results["complaint_explorer_passed"] = True
         results["status"] = "success"
         results["validated_at_utc"] = (
             datetime.now(timezone.utc).isoformat()

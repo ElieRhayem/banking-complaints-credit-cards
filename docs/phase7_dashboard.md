@@ -14,12 +14,11 @@ Provide an interactive, read-only analytics interface for CFPB credit-card compl
 
 ## Dashboard Sections
 
-1. Overview — complaint counts and summary charts
-2. Monthly Trends — historical complaint volumes
-3. Issues & Companies — complaint rankings
+1. Overview — complaint counts, summary charts, and data completeness
+2. Monthly Trends — monthly and yearly complaint volumes
+3. Issues & Companies — issue, sub-issue, and company analysis
 4. Geography — U.S. state distribution
-5. Responses & Channels — submission methods and company responses
-6. Complaint Explorer — paginated complaint records and CSV export
+5. Responses & Channels — submission channels, company responses, response timeliness, and receipt-to-referral intervals
 
 ## Interactive Features
 
@@ -28,8 +27,9 @@ Provide an interactive, read-only analytics interface for CFPB credit-card compl
 - State filtering
 - Issue filtering
 - Submission-channel filtering
-- CSV export (maximum 10,000 records)
 - Manual cache refresh
+- Data freshness and pipeline execution indicators
+- Aggregated analytical charts and tables
 
 ## Running the Dashboard
 
@@ -68,5 +68,10 @@ Screenshots and validation results are stored in:
 
 ## Status
 
-Core dashboard implementation and manual interaction tests completed.
-Automated validation is required before final sign-off.
+The dashboard implements five analytical sections using aggregated complaint data.
+
+Complaint Explorer and complaint-level CSV export were removed to align with Section 8 of the project requirements, which specifies presenting aggregate results rather than individual complaint records.
+
+Dashboard database validation passed on November 23, 2026, with 542,213 complaints and all six analytical aggregate collections reconciled successfully.
+
+Final Streamlit runtime verification and full project validation remain to be completed.

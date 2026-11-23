@@ -248,9 +248,11 @@ docker compose up -d
 streamlit run dashboard/app.py
 ```
 
-Open `http://localhost:8501`. The dashboard currently contains **six sections**: Overview, Monthly Trends, Issues & Companies, Geography, Responses & Channels, and Complaint Explorer. It supports received-date, company, state, issue, and submission-channel filters; monthly/yearly charts; sub-issue analysis; response timeliness; and complaint-level exploration. The current Complaint Explorer includes pagination and a capped CSV export. **This section must be updated after the planned Complaint Explorer removal; it is intentionally retained until that code change is completed.**
+Open `http://localhost:8501`. The dashboard contains **five analytical sections**: Overview, Monthly Trends, Issues & Companies, Geography, and Responses & Channels. It supports received-date, company, state, issue, and submission-channel filters; monthly/yearly charts; sub-issue analysis; response timeliness; receipt-to-referral interval analysis; and data completeness metrics. The dashboard presents aggregated analytical results rather than individual complaint records, in accordance with Section 8 of the project requirements.
 
-The dashboard uses a five-minute analytics cache. Recent months may be incomplete, and date-filtered partial periods should not be compared directly with complete periods.
+The dashboard contains **five analytical sections**: Overview, Monthly Trends, Issues & Companies, Geography, and Responses & Channels. It supports received-date, company, state, issue, and submission-channel filters; monthly/yearly charts; sub-issue analysis; response timeliness; and receipt-to-referral interval analysis.
+
+The dashboard presents aggregated analytical results rather than individual complaint records, in accordance with Section 8 of the project requirements. It uses a five-minute analytics cache. Recent months may be incomplete, and date-filtered partial periods should not be compared directly with complete periods.
 
 ## Validation and current status
 
@@ -280,7 +282,7 @@ Useful evidence and documentation:
 - [`docs/quality_policy.md`](docs/quality_policy.md) — domain and production data-quality policy.
 - [`docs/spark_processing.md`](docs/spark_processing.md) — Spark transformation details.
 - [`docs/mongodb_integration.md`](docs/mongodb_integration.md) — database design and validation.
-- [`docs/phase7_dashboard.md`](docs/phase7_dashboard.md) — dashboard details (review after removing Complaint Explorer).
+- [`docs/phase7_dashboard.md`](docs/phase7_dashboard.md) — Streamlit dashboard implementation, analytical sections, interactive filters, validation, and limitations.
 - [`docs/analytical_questions.md`](docs/analytical_questions.md) — findings and interpretations.
 - `docs/evidence/phase8/analytical_findings.json` — reproducible analytical counts.
 - `docs/evidence/e2e_validation_summary.md` — controlled end-to-end validation evidence.
@@ -296,4 +298,4 @@ Useful evidence and documentation:
 - Six aggregate replacements are sequential; more robust recovery, monitoring, and deployment to an always-on environment are future improvements.
 - Full datasets, local secrets, and generated sample exports must not be committed to the repository.
 
-**Project status:** Historical and incremental ingestion, MinIO storage, Spark processing, MongoDB serving, analytical reporting, Streamlit dashboard, scheduled execution, and automated technical validation are implemented. Final documentation cleanup and the planned Complaint Explorer removal are separate finishing tasks.
+**Project status:** Historical and incremental ingestion, MinIO storage, Spark processing, MongoDB serving, analytical reporting, the five-section Streamlit dashboard, scheduled execution, and automated technical validation are implemented. The dashboard presents aggregated analytical results in accordance with the project requirements.
