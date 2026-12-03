@@ -116,7 +116,6 @@ def fetch_expected_count(session, target_date, product):
         "date_received_max": target_date,
         "product": product,
         "size": 0,
-        "no_aggs": "true",
     }
 
     response = session.get(
